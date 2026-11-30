@@ -1,1 +1,64 @@
-# POO-Jeu-de-la-vie
+# Jeu de la vie - Projet POO CESI
+
+## Présentation du projet
+
+Ce projet est réalisé dans le cadre du module
+de programmation orientée objet du CESI.
+
+L'objectif est de développer le jeu de la vie
+de Conway en langage C++.
+
+## Membres du binôme
+
+- Bastien FRANCIZOD
+- Moussa Idriss DIAKITE
+
+## Fonctionnement du jeu
+
+Le jeu de la vie est un automate cellulaire.
+Chaque cellule peut être vivante ou morte.
+
+Son évolution dépend du nombre de cellules
+vivantes présentes autour d'elle.
+
+## Fonctionnalités prévues
+
+- Chargement d'une grille depuis un fichier.
+- Calcul des générations successives.
+- Détection de la stabilisation.
+- Limitation du nombre d'iterations.
+- Exécution en mode console.
+- Export des générations dans des fichiers.
+- Interface graphique avec SFML.
+- Réglage de la vitesse de simulation.
+- Tests unitaires.
+
+## Fonctionnalités bonus envisagées
+
+- Grille torique.
+- Cellules obstacles.
+- Placement de motifs.
+- Parallélisation des calculs.
+
+## Technologies utilisées
+
+- C++17
+- SFML
+- Git et GitHub
+- Makefile
+- UML
+- Visual Studio Code
+
+## Méthode de développement
+
+Le projet est développé progressivement.
+
+Chaque fonctionnalité est testée avant
+d'être enregistrée dans un commit Git.
+
+Le code doit rester simple, lisible,
+structuré et commenté en français.
+
+## État du projet
+
+En cours de développement.
