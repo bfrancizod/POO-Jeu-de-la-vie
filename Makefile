@@ -7,18 +7,18 @@ all: bin/jeu_de_la_vie
 # Recompile si une source ou un en-tête a changé, ou si l'exécutable manque.
 # -std=c++17 choisit C++17 ; les options -W activent les avertissements.
 # -Iinclude indique le dossier des en-têtes ; -g aide au débogage.
-bin/jeu_de_la_vie: src/main.cpp src/EtatVivant.cpp src/EtatMort.cpp include/EtatCellule.h include/EtatVivant.h include/EtatMort.h
+bin/jeu_de_la_vie: src/main.cpp src/EtatVivant.cpp src/EtatMort.cpp src/Cellule.cpp include/EtatCellule.h include/EtatVivant.h include/EtatMort.h include/Cellule.h
 	mkdir -p bin
-	g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude -g src/main.cpp src/EtatVivant.cpp src/EtatMort.cpp -o bin/jeu_de_la_vie
+	g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude -g src/main.cpp src/EtatVivant.cpp src/EtatMort.cpp src/Cellule.cpp -o bin/jeu_de_la_vie
 
 # Compile si nécessaire, puis lance le programme.
 run: all
 	./bin/jeu_de_la_vie
 
 # Les tests ont leur propre main, séparé du programme principal.
-bin/tests: tests/main_tests.cpp src/EtatVivant.cpp src/EtatMort.cpp include/EtatCellule.h include/EtatVivant.h include/EtatMort.h
+bin/tests: tests/main_tests.cpp src/EtatVivant.cpp src/EtatMort.cpp src/Cellule.cpp include/EtatCellule.h include/EtatVivant.h include/EtatMort.h include/Cellule.h
 	mkdir -p bin
-	g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude -g tests/main_tests.cpp src/EtatVivant.cpp src/EtatMort.cpp -o bin/tests
+	g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude -g tests/main_tests.cpp src/EtatVivant.cpp src/EtatMort.cpp src/Cellule.cpp -o bin/tests
 
 test: bin/tests
 	./bin/tests

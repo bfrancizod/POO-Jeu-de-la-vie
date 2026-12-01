@@ -77,7 +77,7 @@ make clean
 
 - `make` compile les fichiers sources et crée l'exécutable `bin/jeu_de_la_vie`.
 - `make run` compile si nécessaire, puis lance le programme.
-- `make test` vérifie les états vivant (`true`) et mort (`false`), directement et via `EtatCellule`.
+- `make test` vérifie les états vivant et mort, les appels via `EtatCellule` et la construction des cellules.
 - `make clean` supprime uniquement les dossiers de compilation `bin/` et `build/`.
 
 Cette première version affiche un message d'accueil. Elle ne nécessite pas SFML.

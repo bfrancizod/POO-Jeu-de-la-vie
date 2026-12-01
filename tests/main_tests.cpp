@@ -1,8 +1,9 @@
 #include "EtatVivant.h"
 #include "EtatMort.h"
+#include "Cellule.h"
 #include <iostream>
 
-// Vérifie les deux états directement, puis à travers leur classe de base.
+// Vérifie les états, leurs appels virtuels et la construction des cellules.
 int main()
 {
     EtatVivant etatVivant;
@@ -31,6 +32,22 @@ int main()
         return 1;
     }
 
-    std::cout << "Etats vivant et mort : les quatre verifications ont reussi.\n";
+    Cellule cellule;
+    if (cellule.estVivante()) {
+        std::cerr << "Echec : une cellule doit etre morte par defaut.\n";
+        return 1;
+    }
+    Cellule celluleVivante(true);
+    if (!celluleVivante.estVivante()) {
+        std::cerr << "Echec : une cellule construite vivante doit etre vivante.\n";
+        return 1;
+    }
+    Cellule celluleMorte(false);
+    if (celluleMorte.estVivante()) {
+        std::cerr << "Echec : une cellule construite morte doit etre morte.\n";
+        return 1;
+    }
+
+    std::cout << "Etats et cellules : les sept verifications ont reussi.\n";
     return 0;
 }
