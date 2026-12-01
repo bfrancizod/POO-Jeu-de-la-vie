@@ -71,11 +71,13 @@ Depuis la racine du projet :
 ```bash
 make
 make run
+make test
 make clean
 ```
 
-- `make` compile `src/main.cpp` et crée l'exécutable `bin/jeu_de_la_vie`.
+- `make` compile les fichiers sources et crée l'exécutable `bin/jeu_de_la_vie`.
 - `make run` compile si nécessaire, puis lance le programme.
+- `make test` vérifie que l'état vivant renvoie `true`, directement et via `EtatCellule`.
 - `make clean` supprime uniquement les dossiers de compilation `bin/` et `build/`.
 
 Cette première version affiche un message d'accueil. Elle ne nécessite pas SFML.
