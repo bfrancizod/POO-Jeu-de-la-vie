@@ -1,7 +1,8 @@
 #include "EtatVivant.h"
+#include "EtatMort.h"
 #include <iostream>
 
-// Vérifie l'état vivant directement, puis à travers la classe de base.
+// Vérifie les deux états directement, puis à travers leur classe de base.
 int main()
 {
     EtatVivant etatVivant;
@@ -17,6 +18,19 @@ int main()
         return 1;
     }
 
-    std::cout << "EtatVivant : les deux verifications ont reussi.\n";
+    EtatMort etatMort;
+    if (etatMort.estVivante()) {
+        std::cerr << "Echec : EtatMort doit renvoyer false.\n";
+        return 1;
+    }
+
+    // Même interface, mais cette référence désigne l'état mort.
+    const EtatCellule& etatDeBaseMort = etatMort;
+    if (etatDeBaseMort.estVivante()) {
+        std::cerr << "Echec : l'etat mort via EtatCellule doit renvoyer false.\n";
+        return 1;
+    }
+
+    std::cout << "Etats vivant et mort : les quatre verifications ont reussi.\n";
     return 0;
 }
