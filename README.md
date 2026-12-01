@@ -79,3 +79,14 @@ make clean
 - `make clean` supprime uniquement les dossiers de compilation `bin/` et `build/`.
 
 Cette première version affiche un message d'accueil. Elle ne nécessite pas SFML.
+
+## Conception prévue
+
+Les diagrammes UML décrivent l'architecture à développer progressivement :
+
+- Le diagramme de classes présente les classes et leurs relations.
+- Le diagramme de séquence montre les échanges pendant le calcul d'une génération.
+- Le diagramme d'activité décrit le déroulement du programme.
+
+Ils sont disponibles en [PDF](diagrammes/Diagrammes_UML.pdf)
+et au format [Draw.io modifiable](diagrammes/Diagrammes_UML.drawio).
