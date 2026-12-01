@@ -62,3 +62,20 @@ structuré et commenté en français.
 ## État du projet
 
 En cours de développement.
+
+## Compiler et lancer la version actuelle
+
+Prérequis : un compilateur `g++` compatible C++17 et l'outil `make`.
+Depuis la racine du projet :
+
+```bash
+make
+make run
+make clean
+```
+
+- `make` compile `src/main.cpp` et crée l'exécutable `bin/jeu_de_la_vie`.
+- `make run` compile si nécessaire, puis lance le programme.
+- `make clean` supprime uniquement les dossiers de compilation `bin/` et `build/`.
+
+Cette première version affiche un message d'accueil. Elle ne nécessite pas SFML.
