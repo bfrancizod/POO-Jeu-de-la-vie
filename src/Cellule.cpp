@@ -4,8 +4,14 @@
 
 Cellule::Cellule(bool vivant)
 {
+    // Réutilise le changement d'état pour initialiser le pointeur dès la construction.
+    definirEtat(vivant);
+}
+
+void Cellule::definirEtat(bool vivant)
+{
     // static conserve ces objets jusqu'à la fin du programme.
-    // Toutes les cellules partagent ces deux états, sans allocation manuelle.
+    // Seul le pointeur de cette cellule change, jamais les objets partagés.
     static const EtatVivant etatVivant;
     static const EtatMort etatMort;
     if (vivant) {

@@ -11,4 +11,6 @@ public:
     explicit Cellule(bool vivant = false);
     // Interroge l'état sans modifier la cellule.
     bool estVivante() const;
+    // Choisit l'état vivant ou mort de cette cellule, sans changer les autres.
+    void definirEtat(bool vivant);
 };

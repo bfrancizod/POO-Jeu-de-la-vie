@@ -3,7 +3,7 @@
 #include "Cellule.h"
 #include <iostream>
 
-// Vérifie les états, leurs appels virtuels et la construction des cellules.
+// Vérifie les états, les appels virtuels et les cellules (construction et changements).
 int main()
 {
     EtatVivant etatVivant;
@@ -48,6 +48,31 @@ int main()
         return 1;
     }
 
-    std::cout << "Etats et cellules : les sept verifications ont reussi.\n";
+    cellule.definirEtat(true);
+    if (!cellule.estVivante()) {
+        std::cerr << "Echec : une cellule morte doit pouvoir devenir vivante.\n";
+        return 1;
+    }
+
+    Cellule copie = cellule;
+    cellule.definirEtat(false);
+    if (cellule.estVivante() || !copie.estVivante()) {
+        std::cerr << "Echec : changer une cellule ne doit pas changer sa copie.\n";
+        return 1;
+    }
+
+    cellule.definirEtat(true);
+    if (!cellule.estVivante()) {
+        std::cerr << "Echec : la cellule doit pouvoir redevenir vivante.\n";
+        return 1;
+    }
+
+    copie.definirEtat(false);
+    if (copie.estVivante() || !cellule.estVivante()) {
+        std::cerr << "Echec : changer la copie ne doit pas changer l'original.\n";
+        return 1;
+    }
+
+    std::cout << "Etats et cellules : les onze verifications ont reussi.\n";
     return 0;
 }
