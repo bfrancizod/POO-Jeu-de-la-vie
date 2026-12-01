@@ -1,0 +1,21 @@
+# Compilation et sorties de simulation.
+/bin/
+/build/
+*.o
+*.out
+*_out/
+
+# Paramètres propres au poste et fichiers temporaires.
+/.vscode/
+/.idea/
+/.codex/
+/.agents/
+/.aws/
+.env
+*.swp
+*~
+
+# Références originales conservées localement, sans diffusion automatique.
+/docs/references/
+/LIRE_AVANT.txt
+/PROMPT_CODEX.txt
