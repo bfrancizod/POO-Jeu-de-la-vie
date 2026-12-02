@@ -66,7 +66,7 @@ void testerCellules()
     verifier(persistante.estVivante(), "etat valide apres destruction de la source");
 }
 
-// À cette étape, on teste la construction ; la lecture des cellules viendra ensuite.
+// Vérifie la construction et le refus des dimensions invalides.
 void testerConstructionGrille()
 {
     bool constructionReussie = false;
@@ -92,12 +92,43 @@ void testerConstructionGrille()
     }
 }
 
+// Vérifie une grille rectangulaire, son état initial et les accès interdits.
+void testerLectureGrille()
+{
+    const Grille grille(2, 5);
+    verifier(grille.getLignes() == 2, "nombre de lignes");
+    verifier(grille.getColonnes() == 5, "nombre de colonnes");
+    for (int ligne = 0; ligne < grille.getLignes(); ++ligne) {
+        for (int colonne = 0; colonne < grille.getColonnes(); ++colonne) {
+            verifier(!grille.cellule(ligne, colonne).estVivante(), "cellule initialement morte");
+        }
+    }
+    const Cellule& premiere = grille.cellule(0, 0);
+    const Cellule& seconde = grille.cellule(0, 0);
+    verifier(&premiere == &seconde, "lecture sans copie de cellule");
+    const Grille petite(1, 1);
+    verifier(petite.getLignes() == 1 && petite.getColonnes() == 1
+        && !petite.cellule(0, 0).estVivante(), "lecture d'une grille 1x1");
+
+    const int positionsInvalides[][2] = {{-1, 0}, {0, -1}, {2, 0}, {0, 5}};
+    for (const auto& position : positionsInvalides) {
+        bool rejetee = false;
+        try {
+            grille.cellule(position[0], position[1]);
+        } catch (const std::out_of_range&) {
+            rejetee = true;
+        }
+        verifier(rejetee, "lecture hors limites refusee");
+    }
+}
+
 // Le statut reste non nul dès qu'au moins une vérification échoue.
 int main()
 {
     testerEtats();
     testerCellules();
     testerConstructionGrille();
+    testerLectureGrille();
     std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
     if (nbEchecs > 0) {
         return 1;

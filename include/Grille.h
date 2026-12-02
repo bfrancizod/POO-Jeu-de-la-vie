@@ -8,8 +8,16 @@ private:
     int lignes; // Nombre de lignes, strictement positif.
     int colonnes; // Nombre de colonnes, strictement positif.
     std::vector<std::vector<Cellule>> cellules; // Chaque ligne contient ses cellules.
+    // Vérifie les quatre bornes avant un accès à la matrice.
+    bool coordonneesValides(int ligne, int colonne) const;
 public:
     // Construit une grille morte, limitée à un million de cellules.
     // Refuse des dimensions nulles, négatives ou trop grandes.
     Grille(int lignes, int colonnes);
+    // Renvoient les dimensions sans modifier la grille.
+    int getLignes() const;
+    int getColonnes() const;
+    // Consulte (ligne, colonne), à partir de zéro, sans copier ni modifier la cellule.
+    // Lève out_of_range si les coordonnées sortent de la grille.
+    const Cellule& cellule(int ligne, int colonne) const;
 };

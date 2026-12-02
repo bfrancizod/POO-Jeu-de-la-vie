@@ -14,3 +14,26 @@ Grille::Grille(int lignes, int colonnes) : lignes(lignes), colonnes(colonnes)
         cellules[ligne].resize(colonnes);
     }
 }
+
+int Grille::getLignes() const
+{
+    return lignes;
+}
+
+int Grille::getColonnes() const
+{
+    return colonnes;
+}
+
+bool Grille::coordonneesValides(int ligne, int colonne) const
+{
+    return ligne >= 0 && ligne < lignes && colonne >= 0 && colonne < colonnes;
+}
+
+const Cellule& Grille::cellule(int ligne, int colonne) const
+{
+    if (!coordonneesValides(ligne, colonne)) {
+        throw std::out_of_range("Coordonnees hors de la grille.");
+    }
+    return cellules[ligne][colonne];
+}

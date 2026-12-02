@@ -77,7 +77,7 @@ make clean
 
 - `make` compile les fichiers sources et crée l'exécutable `bin/jeu_de_la_vie`.
 - `make run` compile si nécessaire, puis lance le programme.
-- `make test` vérifie les états, les cellules et la construction des grilles.
+- `make test` vérifie les états, les cellules, la construction et la lecture des grilles.
 - `make clean` supprime uniquement les dossiers de compilation `bin/` et `build/`.
 
 Cette première version affiche un message d'accueil. Elle ne nécessite pas SFML.
@@ -87,7 +87,10 @@ et d'échecs, et renvoient un statut d'erreur si un test échoue.
 
 La classe `Grille` construit un rectangle de cellules mortes. Les dimensions
 doivent être positives et le total est limité à 1 000 000 cellules pour borner
-la mémoire utilisée. Les méthodes de lecture et de modification seront ajoutées ensuite.
+la mémoire utilisée. `getLignes()` et `getColonnes()` donnent ses dimensions.
+`cellule(ligne, colonne)` consulte une cellule sans la copier ni permettre de la
+modifier. Les indices commencent à zéro ; un accès hors limites est refusé avec
+une exception. La modification des cellules sera ajoutée ensuite.
 
 ## Conception prévue
 
