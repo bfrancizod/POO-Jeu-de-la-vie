@@ -4,6 +4,8 @@
 #include "Grille.h"
 #include <iostream>
 #include <stdexcept>
+#include <utility>
+#include <vector>
 
 // Compteurs réservés aux tests, pour afficher un bilan réel des vérifications.
 int nbVerifications = 0;
@@ -185,6 +187,85 @@ void testerEcritureHorsLimites()
     verifier(grille.cellule(1, 4).estVivante(), "derniere case valide modifiable");
 }
 
+// Rend vivantes les cases indiquées (ligne, colonne) pour préparer un test.
+void rendreVivantes(Grille& grille, const std::vector<std::pair<int, int>>& positions)
+{
+    for (const auto& position : positions) {
+        grille.definirEtat(position.first, position.second, true);
+    }
+}
+
+// Vérifie le comptage au centre, sur les bords et dans les coins, puis les cas limites.
+void testerComptageVoisines()
+{
+    // Grille 3x3 morte : aucune voisine vivante.
+    Grille vide(3, 3);
+    verifier(vide.compterVoisines(1, 1) == 0, "grille morte : 0 voisine");
+
+    // Grille 3x3 entierement vivante : centre 8, bords 5, coins 3.
+    Grille pleine(3, 3);
+    for (int ligne = 0; ligne < 3; ++ligne) {
+        for (int colonne = 0; colonne < 3; ++colonne) {
+            pleine.definirEtat(ligne, colonne, true);
+        }
+    }
+    verifier(pleine.compterVoisines(1, 1) == 8, "centre : 8 voisines");
+    verifier(pleine.compterVoisines(0, 1) == 5, "bord haut : 5 voisines");
+    verifier(pleine.compterVoisines(2, 1) == 5, "bord bas : 5 voisines");
+    verifier(pleine.compterVoisines(1, 0) == 5, "bord gauche : 5 voisines");
+    verifier(pleine.compterVoisines(1, 2) == 5, "bord droit : 5 voisines");
+    verifier(pleine.compterVoisines(0, 0) == 3, "coin haut gauche : 3 voisines");
+    verifier(pleine.compterVoisines(0, 2) == 3, "coin haut droit : 3 voisines");
+    verifier(pleine.compterVoisines(2, 0) == 3, "coin bas gauche : 3 voisines");
+    verifier(pleine.compterVoisines(2, 2) == 3, "coin bas droit : 3 voisines");
+
+    // Une cellule ne se compte jamais elle-meme.
+    Grille seule(3, 3);
+    rendreVivantes(seule, {{1, 1}});
+    verifier(seule.compterVoisines(1, 1) == 0, "une cellule ne se compte pas elle-meme");
+    verifier(seule.compterVoisines(0, 0) == 1, "voisine en diagonale");
+    verifier(seule.compterVoisines(0, 1) == 1, "voisine au-dessus");
+
+    // Un motif precis : seules les cases vivantes autour de la cellule comptent.
+    Grille motif(3, 3);
+    rendreVivantes(motif, {{0, 0}, {0, 2}, {1, 1}, {2, 1}});
+    verifier(motif.compterVoisines(1, 1) == 3, "motif : centre");
+    verifier(motif.compterVoisines(0, 1) == 3, "motif : bord haut");
+    verifier(motif.compterVoisines(2, 2) == 2, "motif : coin bas droit");
+
+    // Les bords ne se rejoignent pas : pas de grille torique.
+    Grille ligneUnique(1, 3);
+    rendreVivantes(ligneUnique, {{0, 2}});
+    verifier(ligneUnique.compterVoisines(0, 0) == 0, "colonnes opposees non voisines");
+    verifier(ligneUnique.compterVoisines(0, 1) == 1, "voisine de droite");
+    Grille carre(3, 3);
+    rendreVivantes(carre, {{2, 2}});
+    verifier(carre.compterVoisines(0, 0) == 0, "coins opposes non voisins");
+    Grille minuscule(1, 1);
+    rendreVivantes(minuscule, {{0, 0}});
+    verifier(minuscule.compterVoisines(0, 0) == 0, "grille 1x1 : aucune voisine");
+
+    // Rectangle 2x5 : verifie qu'on ne confond pas lignes et colonnes.
+    Grille rectangle(2, 5);
+    rendreVivantes(rectangle, {{1, 4}});
+    verifier(rectangle.compterVoisines(0, 3) == 1, "rectangle : diagonale");
+    verifier(rectangle.compterVoisines(0, 4) == 1, "rectangle : au-dessus");
+    verifier(rectangle.compterVoisines(1, 3) == 1, "rectangle : a gauche");
+    verifier(rectangle.compterVoisines(0, 0) == 0, "rectangle : case eloignee");
+
+    // Coordonnees invalides : refusees, comme pour la lecture et l'ecriture.
+    const int positionsInvalides[][2] = {{-1, 0}, {0, -1}, {3, 0}, {0, 3}};
+    for (const auto& position : positionsInvalides) {
+        bool rejetee = false;
+        try {
+            vide.compterVoisines(position[0], position[1]);
+        } catch (const std::out_of_range&) {
+            rejetee = true;
+        }
+        verifier(rejetee, "comptage hors limites refuse");
+    }
+}
+
 // Le statut reste non nul dès qu'au moins une vérification échoue.
 int main()
 {
@@ -194,6 +275,7 @@ int main()
     testerLectureGrille();
     testerModificationGrille();
     testerEcritureHorsLimites();
+    testerComptageVoisines();
     std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
     if (nbEchecs > 0) {
         return 1;
