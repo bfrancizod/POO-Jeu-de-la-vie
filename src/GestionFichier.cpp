@@ -1,4 +1,5 @@
 #include "GestionFichier.h"
+#include <filesystem>
 #include <fstream>
 #include <sstream>
 #include <stdexcept>
@@ -67,4 +68,31 @@ Grille GestionFichier::charger(const std::string& chemin)
         throw std::runtime_error("Matrice trop grande : valeurs en trop dans " + chemin);
     }
     return grille;
+}
+
+std::string GestionFichier::nomDossierSortie(const std::string& cheminEntree)
+{
+    if (cheminEntree.empty() || cheminEntree.back() == '/') {
+        throw std::invalid_argument("Chemin d'entree invalide : " + cheminEntree);
+    }
+    std::string nom = cheminEntree;
+    // Position du dernier point et du dernier '/' (npos veut dire "introuvable").
+    const std::size_t point = nom.find_last_of('.');
+    const std::size_t barre = nom.find_last_of('/');
+    // Le nom du fichier commence juste après le dernier '/'.
+    const std::size_t debutNom = (barre == std::string::npos) ? 0 : barre + 1;
+    // Le point est une extension seulement s'il est dans le nom du fichier,
+    // et pas tout au début (un fichier ".cache" n'a pas d'extension).
+    if (point != std::string::npos && point > debutNom) {
+        nom = nom.substr(0, point);
+    }
+    return nom + "_out";
+}
+
+std::string GestionFichier::creerDossierSortie(const std::string& cheminEntree)
+{
+    const std::string dossier = nomDossierSortie(cheminEntree);
+    // create_directories ne fait rien si le dossier existe déjà : on peut relancer le programme.
+    std::filesystem::create_directories(dossier);
+    return dossier;
 }

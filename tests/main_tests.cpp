@@ -438,6 +438,56 @@ void testerChargementGrille()
     verifier(chargementRefuse(nom), "fichier introuvable refuse");
 }
 
+// Vrai si nomDossierSortie refuse le chemin (invalid_argument).
+bool nomDossierRefuse(const std::string& chemin)
+{
+    try {
+        GestionFichier::nomDossierSortie(chemin);
+    } catch (const std::invalid_argument&) {
+        return true;
+    }
+    return false;
+}
+
+// Vérifie le nom et la création du dossier de sortie.
+void testerDossierSortie()
+{
+    // Le nom du fichier sans extension, suivi de _out, à côté du fichier d'entrée.
+    verifier(GestionFichier::nomDossierSortie("grilles/planeur.txt") == "grilles/planeur_out",
+        "dossier de sortie avec sous-dossier");
+    verifier(GestionFichier::nomDossierSortie("planeur.txt") == "planeur_out", "dossier de sortie simple");
+    verifier(GestionFichier::nomDossierSortie("planeur") == "planeur_out", "fichier sans extension");
+    verifier(GestionFichier::nomDossierSortie("archive.tar.gz") == "archive.tar_out",
+        "seule la derniere extension est retiree");
+    verifier(GestionFichier::nomDossierSortie("a.b/planeur") == "a.b/planeur_out",
+        "un point dans un nom de dossier n'est pas une extension");
+    verifier(GestionFichier::nomDossierSortie(".cache") == ".cache_out",
+        "un nom qui commence par un point n'a pas d'extension");
+    verifier(nomDossierRefuse(""), "chemin vide refuse");
+    verifier(nomDossierRefuse("grilles/"), "chemin sans nom de fichier refuse");
+
+    // Création : le dossier apparaît, et un deuxième appel ne pose pas de problème.
+    const std::string entree = "tmp_test_sortie.txt";
+    const std::string dossier = "tmp_test_sortie_out";
+    std::filesystem::remove_all(dossier);
+    verifier(GestionFichier::creerDossierSortie(entree) == dossier, "creerDossierSortie renvoie le nom");
+    verifier(std::filesystem::is_directory(dossier), "le dossier de sortie existe");
+    verifier(GestionFichier::creerDossierSortie(entree) == dossier, "deuxieme creation sans erreur");
+    verifier(std::filesystem::is_directory(dossier), "le dossier existe toujours");
+    std::filesystem::remove_all(dossier);
+
+    // Un fichier ordinaire qui porte déjà le nom du dossier bloque la création.
+    ecrireFichier(dossier, "je suis un fichier");
+    bool bloque = false;
+    try {
+        GestionFichier::creerDossierSortie(entree);
+    } catch (const std::runtime_error&) {
+        bloque = true;
+    }
+    verifier(bloque, "creation impossible si un fichier porte le nom");
+    std::filesystem::remove_all(dossier);
+}
+
 // Le statut reste non nul dès qu'au moins une vérification échoue.
 int main()
 {
@@ -451,6 +501,7 @@ int main()
     testerComparaisonGrilles();
     testerLectureDimensions();
     testerChargementGrille();
+    testerDossierSortie();
     std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
     if (nbEchecs > 0) {
         return 1;

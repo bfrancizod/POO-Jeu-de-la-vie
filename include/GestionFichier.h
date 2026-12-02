@@ -18,4 +18,12 @@ public:
     // trop grande ou contient autre chose que 0 et 1. Lève invalid_argument si la grille
     // demandée est trop grande pour Grille.
     static Grille charger(const std::string& chemin);
+    // Donne le nom du dossier de sortie : celui du fichier d'entrée, sans son extension,
+    // suivi de _out, à côté du fichier. "grilles/planeur.txt" donne "grilles/planeur_out".
+    // Lève invalid_argument si le chemin est vide ou se termine par un '/'.
+    static std::string nomDossierSortie(const std::string& cheminEntree);
+    // Crée ce dossier s'il n'existe pas déjà, puis renvoie son nom.
+    // Lève une exception (filesystem_error, de la famille de runtime_error)
+    // si la création est impossible, par exemple si un fichier porte déjà ce nom.
+    static std::string creerDossierSortie(const std::string& cheminEntree);
 };
