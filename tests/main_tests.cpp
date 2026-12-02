@@ -365,6 +365,79 @@ void testerLectureDimensions()
     verifier(dimensionsRefusees(nom), "fichier introuvable refuse");
 }
 
+// Vrai si charger refuse le fichier en levant une runtime_error.
+bool chargementRefuse(const std::string& nom)
+{
+    try {
+        GestionFichier::charger(nom);
+    } catch (const std::runtime_error&) {
+        return true;
+    }
+    return false;
+}
+
+// Vérifie le chargement d'une grille complète et le refus des fichiers incorrects.
+void testerChargementGrille()
+{
+    const std::string nom = "tmp_test_chargement.txt";
+
+    // Un planeur de 5 lignes sur 10 colonnes, au format de l'énoncé.
+    ecrireFichier(nom,
+        "5 10\n"
+        "0 0 1 0 0 0 0 0 0 0\n"
+        "0 0 0 1 0 0 0 0 0 0\n"
+        "0 1 1 1 0 0 0 0 0 0\n"
+        "0 0 0 0 0 0 0 0 0 0\n"
+        "0 0 0 0 0 0 0 0 0 0\n");
+    const Grille chargee = GestionFichier::charger(nom);
+    verifier(chargee.getLignes() == 5 && chargee.getColonnes() == 10, "dimensions de la grille chargee");
+    Grille attendue(5, 10);
+    rendreVivantes(attendue, {{0, 2}, {1, 3}, {2, 1}, {2, 2}, {2, 3}});
+    verifier(chargee.identique(attendue), "cellules vivantes aux bonnes places");
+    verifier(chargee.compterVoisines(1, 2) == 5, "la grille chargee est utilisable");
+
+    // Espaces multiples, lignes vides et fins de ligne Windows sont acceptés.
+    ecrireFichier(nom, "2 2\r\n1  0\r\n\r\n0 1\r\n");
+    Grille diagonale(2, 2);
+    rendreVivantes(diagonale, {{0, 0}, {1, 1}});
+    verifier(GestionFichier::charger(nom).identique(diagonale), "espaces et fins de ligne Windows");
+
+    // Une grille toute morte est valide.
+    ecrireFichier(nom, "1 3\n0 0 0\n");
+    verifier(GestionFichier::charger(nom).identique(Grille(1, 3)), "grille morte chargee");
+
+    // Matrices incorrectes : matrice absente, incomplete, trop grande, valeurs interdites.
+    const char* matricesInvalides[] = {
+        "2 3\n",
+        "2 3\n1 0 1\n0 1\n",
+        "2 3\n1 0 1\n0 1 0 1\n",
+        "2 3\n1 0 2\n0 1 0\n",
+        "2 3\n1 0 x\n0 1 0\n",
+        "2 3\n101\n010\n",
+        "2 3\n1 0 -1\n0 1 0\n",
+        "2 3\n1 0 1.0\n0 1 0\n",
+        "2 3\n1 0 01\n0 1 0\n",
+        "0 3\n1 0 1\n"};
+    for (const char* contenu : matricesInvalides) {
+        ecrireFichier(nom, contenu);
+        verifier(chargementRefuse(nom), "matrice invalide refusee");
+    }
+
+    // Grille trop grande : refusee par Grille avant de lire la matrice.
+    ecrireFichier(nom, "2000 2000\n");
+    bool tropGrande = false;
+    try {
+        GestionFichier::charger(nom);
+    } catch (const std::invalid_argument&) {
+        tropGrande = true;
+    }
+    verifier(tropGrande, "grille trop grande refusee");
+
+    // Fichier introuvable.
+    std::filesystem::remove(nom);
+    verifier(chargementRefuse(nom), "fichier introuvable refuse");
+}
+
 // Le statut reste non nul dès qu'au moins une vérification échoue.
 int main()
 {
@@ -377,6 +450,7 @@ int main()
     testerComptageVoisines();
     testerComparaisonGrilles();
     testerLectureDimensions();
+    testerChargementGrille();
     std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
     if (nbEchecs > 0) {
         return 1;

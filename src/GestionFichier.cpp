@@ -33,3 +33,38 @@ void GestionFichier::lireDimensions(const std::string& chemin, int& lignes, int&
     lignes = lecturesLignes;
     colonnes = lecturesColonnes;
 }
+
+Grille GestionFichier::charger(const std::string& chemin)
+{
+    int lignes = 0;
+    int colonnes = 0;
+    lireDimensions(chemin, lignes, colonnes);
+    // Grille vérifie elle-même les dimensions trop grandes (invalid_argument).
+    Grille grille(lignes, colonnes);
+
+    // On rouvre le fichier pour lire la matrice, après avoir sauté la première ligne.
+    std::ifstream fichier(chemin);
+    std::string premiereLigne;
+    std::getline(fichier, premiereLigne);
+
+    for (int ligne = 0; ligne < lignes; ++ligne) {
+        for (int colonne = 0; colonne < colonnes; ++colonne) {
+            // On lit un mot entier : "1" est valide, mais "11", "1.0" ou "x" ne le sont pas.
+            std::string valeur;
+            if (!(fichier >> valeur)) {
+                throw std::runtime_error("Matrice incomplete : il manque des valeurs dans " + chemin);
+            }
+            if (valeur == "1") {
+                grille.definirEtat(ligne, colonne, true);
+            } else if (valeur != "0") {
+                throw std::runtime_error("Valeur invalide '" + valeur + "' (0 ou 1 attendu) dans " + chemin);
+            }
+        }
+    }
+    // Plus aucune valeur ne doit suivre : sinon le fichier ne correspond pas aux dimensions.
+    std::string reste;
+    if (fichier >> reste) {
+        throw std::runtime_error("Matrice trop grande : valeurs en trop dans " + chemin);
+    }
+    return grille;
+}

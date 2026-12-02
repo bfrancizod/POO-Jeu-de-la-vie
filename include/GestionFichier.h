@@ -1,4 +1,5 @@
 #pragma once
+#include "Grille.h"
 #include <string>
 
 // Lit et écrit les grilles dans des fichiers texte.
@@ -11,4 +12,10 @@ public:
     // n'est pas exactement deux entiers strictement positifs.
     // lignes et colonnes ne sont modifiés qu'en cas de réussite.
     static void lireDimensions(const std::string& chemin, int& lignes, int& colonnes);
+    // Construit la grille décrite par le fichier : une première ligne de dimensions,
+    // puis lignes x colonnes valeurs séparées par des espaces, 1 pour vivante, 0 pour morte.
+    // Lève runtime_error si le fichier est illisible, si la matrice est incomplète,
+    // trop grande ou contient autre chose que 0 et 1. Lève invalid_argument si la grille
+    // demandée est trop grande pour Grille.
+    static Grille charger(const std::string& chemin);
 };
