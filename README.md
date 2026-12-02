@@ -77,7 +77,7 @@ make clean
 
 - `make` compile les fichiers sources et crée l'exécutable `bin/jeu_de_la_vie`.
 - `make run` compile si nécessaire, puis lance le programme.
-- `make test` vérifie les états, les cellules, la construction et la lecture des grilles.
+- `make test` vérifie les états, les cellules, la construction, la lecture et la modification des grilles, le voisinage et la comparaison.
 - `make clean` supprime uniquement les dossiers de compilation `bin/` et `build/`.
 
 Cette première version affiche un message d'accueil. Elle ne nécessite pas SFML.
@@ -90,7 +90,15 @@ doivent être positives et le total est limité à 1 000 000 cellules pour borne
 la mémoire utilisée. `getLignes()` et `getColonnes()` donnent ses dimensions.
 `cellule(ligne, colonne)` consulte une cellule sans la copier ni permettre de la
 modifier. Les indices commencent à zéro ; un accès hors limites est refusé avec
-une exception. La modification des cellules sera ajoutée ensuite.
+une exception. `definirEtat(ligne, colonne, vivant)` change uniquement la cellule
+indiquée : `true` la rend vivante et `false` la rend morte. L'écriture contrôle
+les coordonnées comme la lecture.
+
+`compterVoisines(ligne, colonne)` compte les cellules vivantes autour d'une
+position, diagonales comprises, sans compter la cellule elle-même. Les positions
+hors grille sont ignorées : les bords opposés ne se rejoignent pas.
+`identique(autre)` vérifie que deux grilles ont les mêmes dimensions et les mêmes
+états à chaque position. Ces méthodes serviront au futur moteur de simulation.
 
 ## Conception prévue
 
