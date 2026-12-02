@@ -96,3 +96,37 @@ std::string GestionFichier::creerDossierSortie(const std::string& cheminEntree)
     std::filesystem::create_directories(dossier);
     return dossier;
 }
+
+std::string GestionFichier::sauvegarder(const Grille& grille, const std::string& dossier, int numero)
+{
+    if (numero < 0) {
+        throw std::invalid_argument("Le numero de generation ne peut pas etre negatif.");
+    }
+    // Le numéro est complété par des zéros (7 devient 0007) pour que les fichiers restent bien classés.
+    std::string numeroTexte = std::to_string(numero);
+    while (numeroTexte.size() < 4) {
+        numeroTexte = "0" + numeroTexte;
+    }
+    const std::string chemin = dossier + "/generation_" + numeroTexte + ".txt";
+
+    std::ofstream fichier(chemin);
+    if (!fichier) {
+        throw std::runtime_error("Impossible d'ecrire le fichier : " + chemin);
+    }
+    // Même format que l'entrée : "lignes colonnes", puis une ligne de 0 et de 1 par ligne de grille.
+    fichier << grille.getLignes() << ' ' << grille.getColonnes() << '\n';
+    for (int ligne = 0; ligne < grille.getLignes(); ++ligne) {
+        for (int colonne = 0; colonne < grille.getColonnes(); ++colonne) {
+            if (colonne > 0) {
+                fichier << ' ';
+            }
+            fichier << (grille.cellule(ligne, colonne).estVivante() ? '1' : '0');
+        }
+        fichier << '\n';
+    }
+    fichier.flush();
+    if (!fichier) {
+        throw std::runtime_error("Erreur pendant l'ecriture de : " + chemin);
+    }
+    return chemin;
+}

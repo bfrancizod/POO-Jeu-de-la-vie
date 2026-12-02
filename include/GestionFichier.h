@@ -26,4 +26,9 @@ public:
     // Lève une exception (filesystem_error, de la famille de runtime_error)
     // si la création est impossible, par exemple si un fichier porte déjà ce nom.
     static std::string creerDossierSortie(const std::string& cheminEntree);
+    // Écrit la grille dans dossier/generation_NNNN.txt (NNNN : numero sur quatre chiffres),
+    // avec le même format que le fichier d'entrée : dimensions, puis la matrice de 0 et de 1.
+    // Renvoie le chemin du fichier écrit. Le dossier doit déjà exister.
+    // Lève invalid_argument si numero est négatif, runtime_error si l'écriture échoue.
+    static std::string sauvegarder(const Grille& grille, const std::string& dossier, int numero);
 };
