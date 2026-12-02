@@ -1,0 +1,14 @@
+#pragma once
+#include <string>
+
+// Lit et écrit les grilles dans des fichiers texte.
+// Classe utilitaire : elle ne garde aucune donnée, toutes ses fonctions sont statiques.
+class GestionFichier {
+public:
+    // Lit uniquement la première ligne du fichier : deux entiers strictement positifs,
+    // le nombre de lignes puis le nombre de colonnes (par exemple "5 10").
+    // Lève runtime_error si le fichier est introuvable ou vide, ou si la première ligne
+    // n'est pas exactement deux entiers strictement positifs.
+    // lignes et colonnes ne sont modifiés qu'en cas de réussite.
+    static void lireDimensions(const std::string& chemin, int& lignes, int& colonnes);
+};

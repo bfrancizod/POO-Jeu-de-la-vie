@@ -2,8 +2,12 @@
 #include "EtatMort.h"
 #include "Cellule.h"
 #include "Grille.h"
+#include "GestionFichier.h"
+#include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -92,6 +96,13 @@ void testerConstructionGrille()
         }
         verifier(rejetee, "dimensions invalides refusees");
     }
+}
+
+// Écrit un petit fichier texte pour un test ; chaque test le supprime ensuite.
+void ecrireFichier(const std::string& nom, const std::string& contenu)
+{
+    std::ofstream sortie(nom);
+    sortie << contenu;
 }
 
 // Vérifie une grille rectangulaire, son état initial et les accès interdits.
@@ -305,6 +316,55 @@ void testerComparaisonGrilles()
         && !a.cellule(0, 0).estVivante(), "comparaison sans effet sur la grille");
 }
 
+// Vrai si lireDimensions refuse le fichier (runtime_error) sans modifier les sorties.
+bool dimensionsRefusees(const std::string& nom)
+{
+    int lignes = -7;
+    int colonnes = -8;
+    try {
+        GestionFichier::lireDimensions(nom, lignes, colonnes);
+    } catch (const std::runtime_error&) {
+        return lignes == -7 && colonnes == -8;
+    }
+    return false;
+}
+
+// Vérifie la lecture de la première ligne : cas normaux et fichiers incorrects.
+void testerLectureDimensions()
+{
+    const std::string nom = "tmp_test_dimensions.txt";
+    int lignes = 0;
+    int colonnes = 0;
+
+    // Cas normal : seule la première ligne est lue, le reste du fichier est ignoré.
+    ecrireFichier(nom, "5 10\n0 0 1\n");
+    GestionFichier::lireDimensions(nom, lignes, colonnes);
+    verifier(lignes == 5 && colonnes == 10, "dimensions 5 x 10 lues");
+
+    // Un fichier qui ne contient que la première ligne, sans retour à la ligne final.
+    ecrireFichier(nom, "3 4");
+    GestionFichier::lireDimensions(nom, lignes, colonnes);
+    verifier(lignes == 3 && colonnes == 4, "dimensions sans retour a la ligne final");
+
+    // Fichier créé sous Windows (fin de ligne \r\n) avec des espaces en trop.
+    ecrireFichier(nom, "  2   7  \r\n");
+    GestionFichier::lireDimensions(nom, lignes, colonnes);
+    verifier(lignes == 2 && colonnes == 7, "fin de ligne Windows et espaces acceptes");
+
+    // Premières lignes incorrectes : refusées, et les sorties restent inchangées.
+    const char* contenusInvalides[] = {
+        "", "\n", "5\n", "5 abc\n", "abc 5\n", "-3 4\n", "3 -4\n", "0 4\n", "4 0\n",
+        "3 4 5\n", "3,4\n", "3.5 4\n", "99999999999 4\n"};
+    for (const char* contenu : contenusInvalides) {
+        ecrireFichier(nom, contenu);
+        verifier(dimensionsRefusees(nom), "premiere ligne invalide refusee, sorties inchangees");
+    }
+
+    // Fichier introuvable.
+    std::filesystem::remove(nom);
+    verifier(dimensionsRefusees(nom), "fichier introuvable refuse");
+}
+
 // Le statut reste non nul dès qu'au moins une vérification échoue.
 int main()
 {
@@ -316,6 +376,7 @@ int main()
     testerEcritureHorsLimites();
     testerComptageVoisines();
     testerComparaisonGrilles();
+    testerLectureDimensions();
     std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
     if (nbEchecs > 0) {
         return 1;
