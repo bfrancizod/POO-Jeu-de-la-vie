@@ -2,6 +2,7 @@
 #include "EtatMort.h"
 #include "Cellule.h"
 #include "Grille.h"
+#include "RegleConway.h"
 #include <iostream>
 #include <stdexcept>
 #include <utility>
@@ -305,6 +306,16 @@ void testerComparaisonGrilles()
         && !a.cellule(0, 0).estVivante(), "comparaison sans effet sur la grille");
 }
 
+// Premiers cas de survie, mort, naissance et maintien de l'état mort.
+void testerRegleConway()
+{
+    RegleConway regle;
+    verifier(regle.calculer(true, 2), "survie avec deux voisines");
+    verifier(!regle.calculer(true, 1), "mort avec une voisine");
+    verifier(regle.calculer(false, 3), "naissance avec trois voisines");
+    verifier(!regle.calculer(false, 2), "pas de naissance avec deux voisines");
+}
+
 // Le statut reste non nul dès qu'au moins une vérification échoue.
 int main()
 {
@@ -316,6 +327,7 @@ int main()
     testerEcritureHorsLimites();
     testerComptageVoisines();
     testerComparaisonGrilles();
+    testerRegleConway();
     std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
     if (nbEchecs > 0) {
         return 1;
