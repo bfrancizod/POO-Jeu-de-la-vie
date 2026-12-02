@@ -72,3 +72,23 @@ int Grille::compterVoisines(int ligne, int colonne) const
     }
     return nbVoisines;
 }
+
+bool Grille::identique(const Grille& autre) const
+{
+    // Deux grilles de dimensions différentes ne peuvent pas être identiques.
+    // Ce test vient en premier : il évite de lire hors des limites de l'autre grille.
+    if (lignes != autre.lignes || colonnes != autre.colonnes) {
+        return false;
+    }
+    for (int ligne = 0; ligne < lignes; ++ligne) {
+        for (int colonne = 0; colonne < colonnes; ++colonne) {
+            // On compare seulement vivant ou mort. Une classe peut lire les attributs
+            // privés d'un autre objet de la même classe : autre.cellules est autorisé.
+            if (cellules[ligne][colonne].estVivante()
+                != autre.cellules[ligne][colonne].estVivante()) {
+                return false;
+            }
+        }
+    }
+    return true;
+}

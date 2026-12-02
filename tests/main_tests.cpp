@@ -266,6 +266,45 @@ void testerComptageVoisines()
     }
 }
 
+// Vérifie la comparaison : identité, différences d'une cellule et dimensions différentes.
+void testerComparaisonGrilles()
+{
+    // Deux grilles mortes de memes dimensions sont identiques.
+    Grille a(2, 5);
+    Grille b(2, 5);
+    verifier(a.identique(b), "deux grilles mortes identiques");
+    verifier(a.identique(a), "une grille est identique a elle-meme");
+
+    // Memes cellules vivantes aux memes places : identiques, dans les deux sens.
+    rendreVivantes(a, {{0, 1}, {1, 4}});
+    rendreVivantes(b, {{1, 4}, {0, 1}});
+    verifier(a.identique(b) && b.identique(a), "memes cellules vivantes : identiques");
+
+    // Une seule cellule differente suffit pour que les grilles different.
+    b.definirEtat(1, 4, false);
+    verifier(!a.identique(b) && !b.identique(a), "une cellule vivante en moins");
+    b.definirEtat(1, 4, true);
+    b.definirEtat(0, 0, true);
+    verifier(!a.identique(b) && !b.identique(a), "une cellule vivante en plus");
+    b.definirEtat(0, 0, false);
+    verifier(a.identique(b), "grilles redevenues identiques");
+
+    // Autant de cellules vivantes, mais a des places differentes.
+    Grille c(2, 5);
+    rendreVivantes(c, {{0, 1}, {1, 3}});
+    verifier(!a.identique(c), "memes effectifs, places differentes");
+
+    // Dimensions differentes : jamais identiques, meme avec autant de cases (2x5 et 5x2).
+    Grille couchee(2, 5);
+    Grille debout(5, 2);
+    verifier(!couchee.identique(debout) && !debout.identique(couchee), "2x5 et 5x2 differentes");
+    verifier(!couchee.identique(Grille(2, 4)), "2x5 et 2x4 differentes");
+
+    // Comparer ne modifie aucune des deux grilles.
+    verifier(a.cellule(0, 1).estVivante() && a.cellule(1, 4).estVivante()
+        && !a.cellule(0, 0).estVivante(), "comparaison sans effet sur la grille");
+}
+
 // Le statut reste non nul dès qu'au moins une vérification échoue.
 int main()
 {
@@ -276,6 +315,7 @@ int main()
     testerModificationGrille();
     testerEcritureHorsLimites();
     testerComptageVoisines();
+    testerComparaisonGrilles();
     std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
     if (nbEchecs > 0) {
         return 1;
