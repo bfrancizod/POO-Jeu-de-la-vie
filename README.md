@@ -77,7 +77,7 @@ make clean
 
 - `make` compile les fichiers sources et crée l'exécutable `bin/jeu_de_la_vie`.
 - `make run` compile si nécessaire, puis lance le programme.
-- `make test` vérifie les états, les cellules, les grilles et les premiers cas de la règle de Conway.
+- `make test` vérifie les états, les cellules, les grilles et les 18 combinaisons de la règle de Conway.
 - `make clean` supprime uniquement les dossiers de compilation `bin/` et `build/`.
 
 Cette première version affiche un message d'accueil. Elle ne nécessite pas SFML.
@@ -103,6 +103,8 @@ hors grille sont ignorées : les bords opposés ne se rejoignent pas.
 `RegleConway`, qui hérite de `Regle`, calcule l'état suivant d'une cellule : une
 cellule vivante survit avec deux ou trois voisines ; une cellule morte naît avec
 exactement trois voisines. Cette règle ne lit ni ne modifie la grille.
+Les tests comparent ses résultats à deux tableaux attendus, pour une cellule
+vivante puis morte, avec chacun des nombres de voisines de 0 à 8.
 
 ## Conception prévue
 

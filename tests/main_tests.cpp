@@ -306,14 +306,20 @@ void testerComparaisonGrilles()
         && !a.cellule(0, 0).estVivante(), "comparaison sans effet sur la grille");
 }
 
-// Premiers cas de survie, mort, naissance et maintien de l'état mort.
+// Vérifie les neuf voisinages possibles pour une cellule vivante puis morte.
 void testerRegleConway()
 {
     RegleConway regle;
-    verifier(regle.calculer(true, 2), "survie avec deux voisines");
-    verifier(!regle.calculer(true, 1), "mort avec une voisine");
-    verifier(regle.calculer(false, 3), "naissance avec trois voisines");
-    verifier(!regle.calculer(false, 2), "pas de naissance avec deux voisines");
+    // Résultats écrits à partir de l'énoncé, indépendamment du code testé.
+    // Chaque indice représente un nombre de voisines de 0 à 8.
+    const bool survieAttendue[9] = {false, false, true, true, false, false, false, false, false};
+    const bool naissanceAttendue[9] = {false, false, false, true, false, false, false, false, false};
+    for (int nbVoisines = 0; nbVoisines <= 8; ++nbVoisines) {
+        verifier(regle.calculer(true, nbVoisines) == survieAttendue[nbVoisines],
+            "survie ou mort d'une cellule vivante");
+        verifier(regle.calculer(false, nbVoisines) == naissanceAttendue[nbVoisines],
+            "naissance ou maintien d'une cellule morte");
+    }
 }
 
 // Le statut reste non nul dès qu'au moins une vérification échoue.
