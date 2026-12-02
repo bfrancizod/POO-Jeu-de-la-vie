@@ -488,6 +488,64 @@ void testerDossierSortie()
     std::filesystem::remove_all(dossier);
 }
 
+// Vérifie l'écriture d'une génération : nom du fichier, contenu exact et relecture.
+void testerSauvegardeGeneration()
+{
+    const std::string dossier = "tmp_test_generations";
+    std::filesystem::remove_all(dossier);
+    std::filesystem::create_directories(dossier);
+
+    Grille grille(2, 3);
+    rendreVivantes(grille, {{0, 0}, {0, 2}, {1, 1}});
+
+    // Nom du fichier : numero sur quatre chiffres.
+    const std::string chemin = GestionFichier::sauvegarder(grille, dossier, 7);
+    verifier(chemin == dossier + "/generation_0007.txt", "nom du fichier de la generation");
+    verifier(std::filesystem::is_regular_file(chemin), "le fichier de la generation existe");
+
+    // Contenu exact, identique au format d'entrée : on relit le fichier ligne par ligne.
+    std::ifstream lecture(chemin);
+    std::string contenu;
+    std::string ligne;
+    while (std::getline(lecture, ligne)) {
+        contenu += ligne + "\n";
+    }
+    verifier(contenu == "2 3\n1 0 1\n0 1 0\n", "contenu au format d'entree");
+
+    // Aller-retour : ce qu'on écrit se recharge à l'identique.
+    verifier(GestionFichier::charger(chemin).identique(grille), "ecriture puis chargement identiques");
+
+    // Plusieurs générations donnent plusieurs fichiers distincts.
+    const std::string zero = GestionFichier::sauvegarder(grille, dossier, 0);
+    const std::string douze = GestionFichier::sauvegarder(grille, dossier, 12);
+    verifier(zero == dossier + "/generation_0000.txt" && douze == dossier + "/generation_0012.txt",
+        "numeros zero et douze");
+
+    // Grille d'une seule case.
+    const Grille seule(1, 1);
+    verifier(GestionFichier::charger(GestionFichier::sauvegarder(seule, dossier, 1)).identique(seule),
+        "grille 1 x 1 sauvegardee");
+
+    // Erreur : numéro négatif.
+    bool negatifRefuse = false;
+    try {
+        GestionFichier::sauvegarder(grille, dossier, -1);
+    } catch (const std::invalid_argument&) {
+        negatifRefuse = true;
+    }
+    verifier(negatifRefuse, "numero negatif refuse");
+
+    // Erreur : dossier inexistant.
+    bool dossierRefuse = false;
+    try {
+        GestionFichier::sauvegarder(grille, "tmp_test_absent", 0);
+    } catch (const std::runtime_error&) {
+        dossierRefuse = true;
+    }
+    verifier(dossierRefuse, "dossier inexistant refuse");
+    std::filesystem::remove_all(dossier);
+}
+
 // Le statut reste non nul dès qu'au moins une vérification échoue.
 int main()
 {
@@ -502,6 +560,7 @@ int main()
     testerLectureDimensions();
     testerChargementGrille();
     testerDossierSortie();
+    testerSauvegardeGeneration();
     std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
     if (nbEchecs > 0) {
         return 1;
