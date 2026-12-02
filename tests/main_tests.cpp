@@ -1,7 +1,9 @@
 #include "EtatVivant.h"
 #include "EtatMort.h"
 #include "Cellule.h"
+#include "Grille.h"
 #include <iostream>
+#include <stdexcept>
 
 // Compteurs réservés aux tests, pour afficher un bilan réel des vérifications.
 int nbVerifications = 0;
@@ -64,11 +66,38 @@ void testerCellules()
     verifier(persistante.estVivante(), "etat valide apres destruction de la source");
 }
 
+// À cette étape, on teste la construction ; la lecture des cellules viendra ensuite.
+void testerConstructionGrille()
+{
+    bool constructionReussie = false;
+    try {
+        Grille rectangle(2, 5);
+        Grille petite(1, 1);
+        constructionReussie = true;
+    } catch (const std::exception& erreur) {
+        std::cerr << erreur.what() << '\n';
+    }
+    verifier(constructionReussie, "construction des grilles 2x5 et 1x1");
+
+    // Chaque paire doit être rejetée avant de tenter une allocation.
+    const int dimensionsInvalides[][2] = {{0, 5}, {2, 0}, {-1, 5}, {2, -1}, {1000000, 1000000}};
+    for (const auto& dimensions : dimensionsInvalides) {
+        bool rejetee = false;
+        try {
+            Grille grille(dimensions[0], dimensions[1]);
+        } catch (const std::invalid_argument&) {
+            rejetee = true;
+        }
+        verifier(rejetee, "dimensions invalides refusees");
+    }
+}
+
 // Le statut reste non nul dès qu'au moins une vérification échoue.
 int main()
 {
     testerEtats();
     testerCellules();
+    testerConstructionGrille();
     std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
     if (nbEchecs > 0) {
         return 1;
