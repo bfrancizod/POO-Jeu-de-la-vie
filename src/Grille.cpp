@@ -37,3 +37,13 @@ const Cellule& Grille::cellule(int ligne, int colonne) const
     }
     return cellules[ligne][colonne];
 }
+
+void Grille::definirEtat(int ligne, int colonne, bool vivant)
+{
+    // Vérifier avant d'accéder à la matrice : un accès hors limites serait un bug grave.
+    if (!coordonneesValides(ligne, colonne)) {
+        throw std::out_of_range("Coordonnees hors de la grille.");
+    }
+    // On délègue à la cellule : c'est elle qui choisit l'état partagé vivant ou mort.
+    cellules[ligne][colonne].definirEtat(vivant);
+}

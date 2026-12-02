@@ -122,6 +122,40 @@ void testerLectureGrille()
     }
 }
 
+// Vérifie qu'on modifie une seule cellule à la fois, y compris aux quatre coins.
+void testerModificationGrille()
+{
+    Grille grille(2, 5);
+    const Cellule& premiere = grille.cellule(0, 0);
+    grille.definirEtat(0, 0, true);
+    verifier(grille.cellule(0, 0).estVivante(), "cellule (0,0) devenue vivante");
+    verifier(premiere.estVivante(), "la reference vers la cellule voit le changement");
+    verifier(!grille.cellule(0, 1).estVivante() && !grille.cellule(1, 0).estVivante(),
+        "les voisines ne changent pas");
+
+    grille.definirEtat(0, 0, true);
+    verifier(grille.cellule(0, 0).estVivante(), "rendre vivante une cellule deja vivante");
+    grille.definirEtat(0, 0, false);
+    verifier(!grille.cellule(0, 0).estVivante(), "cellule (0,0) redevenue morte");
+    grille.definirEtat(0, 0, false);
+    verifier(!grille.cellule(0, 0).estVivante(), "rendre morte une cellule deja morte");
+
+    // Les quatre coins (ligne, colonne) de la grille 2x5.
+    const int coins[][2] = {{0, 0}, {0, 4}, {1, 0}, {1, 4}};
+    for (const auto& coin : coins) {
+        grille.definirEtat(coin[0], coin[1], true);
+    }
+    int nbVivantes = 0;
+    for (int ligne = 0; ligne < grille.getLignes(); ++ligne) {
+        for (int colonne = 0; colonne < grille.getColonnes(); ++colonne) {
+            if (grille.cellule(ligne, colonne).estVivante()) {
+                ++nbVivantes;
+            }
+        }
+    }
+    verifier(nbVivantes == 4, "seuls les quatre coins sont vivants");
+}
+
 // Le statut reste non nul dès qu'au moins une vérification échoue.
 int main()
 {
@@ -129,6 +163,7 @@ int main()
     testerCellules();
     testerConstructionGrille();
     testerLectureGrille();
+    testerModificationGrille();
     std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
     if (nbEchecs > 0) {
         return 1;

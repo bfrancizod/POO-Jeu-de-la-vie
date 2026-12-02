@@ -20,4 +20,8 @@ public:
     // Consulte (ligne, colonne), à partir de zéro, sans copier ni modifier la cellule.
     // Lève out_of_range si les coordonnées sortent de la grille.
     const Cellule& cellule(int ligne, int colonne) const;
+    // Choisit l'état vivant ou mort de la cellule (ligne, colonne), à partir de zéro.
+    // Les autres cellules ne changent pas. Lève out_of_range si les coordonnées
+    // sortent de la grille.
+    void definirEtat(int ligne, int colonne, bool vivant);
 };
