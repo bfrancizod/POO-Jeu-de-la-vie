@@ -81,6 +81,9 @@ make clean
 - `make clean` supprime uniquement les dossiers de compilation `bin/` et `build/`.
 
 Cette première version affiche un message d'accueil. Elle ne nécessite pas SFML.
+Les tests vérifient aussi l'affectation entre cellules et la validité d'un état
+après destruction de la cellule copiée. Ils affichent le nombre de vérifications
+et d'échecs, et renvoient un statut d'erreur si un test échoue.
 
 ## Conception prévue
 

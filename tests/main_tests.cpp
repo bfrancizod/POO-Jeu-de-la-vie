@@ -3,76 +3,75 @@
 #include "Cellule.h"
 #include <iostream>
 
-// Vérifie les états, les appels virtuels et les cellules (construction et changements).
-int main()
+// Compteurs réservés aux tests, pour afficher un bilan réel des vérifications.
+int nbVerifications = 0;
+int nbEchecs = 0;
+
+// Centralise le message d'erreur et poursuit les autres tests après un échec.
+void verifier(bool condition, const char* description)
 {
-    EtatVivant etatVivant;
-    if (!etatVivant.estVivante()) {
-        std::cerr << "Echec : EtatVivant doit renvoyer true.\n";
-        return 1;
+    ++nbVerifications;
+    if (!condition) {
+        ++nbEchecs;
+        std::cerr << "Echec : " << description << '\n';
     }
+}
 
-    // La référence ne copie pas l'objet. L'appel virtuel utilise EtatVivant.
-    const EtatCellule& etat = etatVivant;
-    if (!etat.estVivante()) {
-        std::cerr << "Echec : l'appel via EtatCellule doit renvoyer true.\n";
-        return 1;
-    }
+// Vérifie le contrat des états directement, puis via leur interface commune.
+void testerEtats()
+{
+    EtatVivant vivant;
+    EtatMort mort;
+    verifier(vivant.estVivante(), "etat vivant");
+    verifier(!mort.estVivante(), "etat mort");
+    const EtatCellule& baseVivante = vivant;
+    const EtatCellule& baseMorte = mort;
+    verifier(baseVivante.estVivante(), "appel virtuel vivant");
+    verifier(!baseMorte.estVivante(), "appel virtuel mort");
+}
 
-    EtatMort etatMort;
-    if (etatMort.estVivante()) {
-        std::cerr << "Echec : EtatMort doit renvoyer false.\n";
-        return 1;
-    }
-
-    // Même interface, mais cette référence désigne l'état mort.
-    const EtatCellule& etatDeBaseMort = etatMort;
-    if (etatDeBaseMort.estVivante()) {
-        std::cerr << "Echec : l'etat mort via EtatCellule doit renvoyer false.\n";
-        return 1;
-    }
-
+// Vérifie les changements et l'indépendance des cellules copiées ou affectées.
+void testerCellules()
+{
     Cellule cellule;
-    if (cellule.estVivante()) {
-        std::cerr << "Echec : une cellule doit etre morte par defaut.\n";
-        return 1;
-    }
-    Cellule celluleVivante(true);
-    if (!celluleVivante.estVivante()) {
-        std::cerr << "Echec : une cellule construite vivante doit etre vivante.\n";
-        return 1;
-    }
-    Cellule celluleMorte(false);
-    if (celluleMorte.estVivante()) {
-        std::cerr << "Echec : une cellule construite morte doit etre morte.\n";
-        return 1;
-    }
-
+    Cellule vivante(true);
+    Cellule morte(false);
+    verifier(!cellule.estVivante(), "cellule morte par defaut");
+    verifier(vivante.estVivante(), "construction vivante");
+    verifier(!morte.estVivante(), "construction morte");
     cellule.definirEtat(true);
-    if (!cellule.estVivante()) {
-        std::cerr << "Echec : une cellule morte doit pouvoir devenir vivante.\n";
-        return 1;
-    }
-
+    verifier(cellule.estVivante(), "mort vers vivant");
     Cellule copie = cellule;
     cellule.definirEtat(false);
-    if (cellule.estVivante() || !copie.estVivante()) {
-        std::cerr << "Echec : changer une cellule ne doit pas changer sa copie.\n";
-        return 1;
-    }
-
+    verifier(!cellule.estVivante() && copie.estVivante(), "copie vivante independante");
     cellule.definirEtat(true);
-    if (!cellule.estVivante()) {
-        std::cerr << "Echec : la cellule doit pouvoir redevenir vivante.\n";
-        return 1;
-    }
-
+    verifier(cellule.estVivante(), "retour a l'etat vivant");
     copie.definirEtat(false);
-    if (copie.estVivante() || !cellule.estVivante()) {
-        std::cerr << "Echec : changer la copie ne doit pas changer l'original.\n";
+    verifier(!copie.estVivante() && cellule.estVivante(), "original independant de sa copie");
+
+    Cellule copieMorte = morte;
+    morte.definirEtat(true);
+    verifier(!copieMorte.estVivante() && morte.estVivante(), "copie morte independante");
+    Cellule affectee;
+    affectee = cellule;
+    cellule.definirEtat(false);
+    verifier(affectee.estVivante() && !cellule.estVivante(), "affectation independante");
+    Cellule persistante;
+    {
+        Cellule locale(true);
+        persistante = locale;
+    } // locale est détruite ici ; les états partagés doivent rester valides.
+    verifier(persistante.estVivante(), "etat valide apres destruction de la source");
+}
+
+// Le statut reste non nul dès qu'au moins une vérification échoue.
+int main()
+{
+    testerEtats();
+    testerCellules();
+    std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
+    if (nbEchecs > 0) {
         return 1;
     }
-
-    std::cout << "Etats et cellules : les onze verifications ont reussi.\n";
     return 0;
 }
