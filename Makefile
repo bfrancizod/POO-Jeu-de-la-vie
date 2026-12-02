@@ -16,9 +16,9 @@ run: all
 	./bin/jeu_de_la_vie
 
 # Les tests ont leur propre main, séparé du programme principal.
-bin/tests: tests/main_tests.cpp src/EtatVivant.cpp src/EtatMort.cpp src/Cellule.cpp src/Grille.cpp src/GestionFichier.cpp include/EtatCellule.h include/EtatVivant.h include/EtatMort.h include/Cellule.h include/Grille.h include/GestionFichier.h
+bin/tests: tests/main_tests.cpp src/EtatVivant.cpp src/EtatMort.cpp src/Cellule.cpp src/Grille.cpp src/GestionFichier.cpp src/ModeExecution.cpp include/EtatCellule.h include/EtatVivant.h include/EtatMort.h include/Cellule.h include/Grille.h include/GestionFichier.h include/ModeExecution.h
 	mkdir -p bin
-	g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude -g tests/main_tests.cpp src/EtatVivant.cpp src/EtatMort.cpp src/Cellule.cpp src/Grille.cpp src/GestionFichier.cpp -o bin/tests
+	g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude -g tests/main_tests.cpp src/EtatVivant.cpp src/EtatMort.cpp src/Cellule.cpp src/Grille.cpp src/GestionFichier.cpp src/ModeExecution.cpp -o bin/tests
 
 test: bin/tests
 	./bin/tests

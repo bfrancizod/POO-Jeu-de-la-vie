@@ -3,6 +3,8 @@
 #include "Cellule.h"
 #include "Grille.h"
 #include "GestionFichier.h"
+#include "ModeExecution.h"
+#include <chrono>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
@@ -546,6 +548,63 @@ void testerSauvegardeGeneration()
     std::filesystem::remove_all(dossier);
 }
 
+// Faux mode pour les tests : il redéfinit les deux fonctions virtuelles pures
+// et compte ses appels, ce qui prouve que l'appel passe bien par la classe mère.
+int nbModesDetruits = 0;
+
+class ModeDeTest : public ModeExecution {
+public:
+    int evenementsTraites = 0;
+    explicit ModeDeTest(int delaiMs = 0) : ModeExecution(delaiMs) {}
+    ~ModeDeTest() override { ++nbModesDetruits; }
+    void executer(Jeu&) override {}
+    void traiterEvenements() override { ++evenementsTraites; }
+};
+
+// Vérifie le délai commun, le polymorphisme et le destructeur virtuel de ModeExecution.
+void testerModeExecution()
+{
+    // Délai par défaut, réglage et refus des valeurs négatives.
+    ModeDeTest mode;
+    verifier(mode.getDelaiMs() == 0, "delai nul par defaut");
+    mode.definirDelaiMs(40);
+    verifier(mode.getDelaiMs() == 40, "delai modifie");
+    bool negatifRefuse = false;
+    try {
+        mode.definirDelaiMs(-1);
+    } catch (const std::invalid_argument&) {
+        negatifRefuse = true;
+    }
+    verifier(negatifRefuse, "delai negatif refuse");
+    verifier(mode.getDelaiMs() == 40, "delai inchange apres un refus");
+    verifier(ModeDeTest(250).getDelaiMs() == 250, "delai donne au constructeur");
+    bool constructeurRefuse = false;
+    try {
+        ModeDeTest mauvais(-5);
+    } catch (const std::invalid_argument&) {
+        constructeurRefuse = true;
+    }
+    verifier(constructeurRefuse, "constructeur : delai negatif refuse");
+
+    // attendre() fait réellement une pause au moins égale au délai.
+    const auto debut = std::chrono::steady_clock::now();
+    mode.attendre();
+    const auto duree = std::chrono::steady_clock::now() - debut;
+    verifier(duree >= std::chrono::milliseconds(40), "attendre() patiente le delai regle");
+
+    // Polymorphisme : l'appel via ModeExecution* exécute la version de la classe fille.
+    ModeExecution* pointeur = &mode;
+    pointeur->traiterEvenements();
+    pointeur->traiterEvenements();
+    verifier(mode.evenementsTraites == 2, "traiterEvenements appelle la version du mode");
+
+    // Destructeur virtuel : delete via la classe mère détruit bien l'objet fils.
+    nbModesDetruits = 0;
+    ModeExecution* alloue = new ModeDeTest(10);
+    delete alloue;
+    verifier(nbModesDetruits == 1, "destructeur de la classe fille appele");
+}
+
 // Le statut reste non nul dès qu'au moins une vérification échoue.
 int main()
 {
@@ -561,6 +620,7 @@ int main()
     testerChargementGrille();
     testerDossierSortie();
     testerSauvegardeGeneration();
+    testerModeExecution();
     std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
     if (nbEchecs > 0) {
         return 1;
