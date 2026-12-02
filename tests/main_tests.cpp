@@ -156,6 +156,35 @@ void testerModificationGrille()
     verifier(nbVivantes == 4, "seuls les quatre coins sont vivants");
 }
 
+// Vérifie que l'écriture hors limites est refusée et ne modifie jamais la grille.
+void testerEcritureHorsLimites()
+{
+    Grille grille(2, 5);
+    const int positionsInvalides[][2] = {{-1, 0}, {0, -1}, {2, 0}, {0, 5}, {-1, -1}, {2, 5}};
+    for (const auto& position : positionsInvalides) {
+        bool rejetee = false;
+        try {
+            grille.definirEtat(position[0], position[1], true);
+        } catch (const std::out_of_range&) {
+            rejetee = true;
+        }
+        verifier(rejetee, "ecriture hors limites refusee");
+    }
+    // Apres tous ces refus, la grille doit etre restee entierement morte.
+    int nbVivantes = 0;
+    for (int ligne = 0; ligne < grille.getLignes(); ++ligne) {
+        for (int colonne = 0; colonne < grille.getColonnes(); ++colonne) {
+            if (grille.cellule(ligne, colonne).estVivante()) {
+                ++nbVivantes;
+            }
+        }
+    }
+    verifier(nbVivantes == 0, "aucune cellule modifiee apres un refus");
+    // Les cases valides les plus proches des bords restent utilisables.
+    grille.definirEtat(1, 4, true);
+    verifier(grille.cellule(1, 4).estVivante(), "derniere case valide modifiable");
+}
+
 // Le statut reste non nul dès qu'au moins une vérification échoue.
 int main()
 {
@@ -164,6 +193,7 @@ int main()
     testerConstructionGrille();
     testerLectureGrille();
     testerModificationGrille();
+    testerEcritureHorsLimites();
     std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
     if (nbEchecs > 0) {
         return 1;
