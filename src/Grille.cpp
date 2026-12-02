@@ -47,3 +47,28 @@ void Grille::definirEtat(int ligne, int colonne, bool vivant)
     // On délègue à la cellule : c'est elle qui choisit l'état partagé vivant ou mort.
     cellules[ligne][colonne].definirEtat(vivant);
 }
+
+int Grille::compterVoisines(int ligne, int colonne) const
+{
+    if (!coordonneesValides(ligne, colonne)) {
+        throw std::out_of_range("Coordonnees hors de la grille.");
+    }
+    int nbVoisines = 0;
+    // On parcourt le carré 3x3 centré sur la cellule : décalages de -1, 0 et +1.
+    for (int decalageLigne = -1; decalageLigne <= 1; ++decalageLigne) {
+        for (int decalageColonne = -1; decalageColonne <= 1; ++decalageColonne) {
+            // Le décalage (0, 0) est la cellule elle-même : on ne la compte pas.
+            if (decalageLigne == 0 && decalageColonne == 0) {
+                continue;
+            }
+            int ligneVoisine = ligne + decalageLigne;
+            int colonneVoisine = colonne + decalageColonne;
+            // Au bord, une case voisine peut sortir de la grille : on l'ignore.
+            if (coordonneesValides(ligneVoisine, colonneVoisine)
+                && cellules[ligneVoisine][colonneVoisine].estVivante()) {
+                ++nbVoisines;
+            }
+        }
+    }
+    return nbVoisines;
+}

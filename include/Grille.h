@@ -24,4 +24,9 @@ public:
     // Les autres cellules ne changent pas. Lève out_of_range si les coordonnées
     // sortent de la grille.
     void definirEtat(int ligne, int colonne, bool vivant);
+    // Compte les voisines vivantes parmi les huit cases qui entourent (ligne, colonne).
+    // La cellule elle-même n'est pas comptée. Les bords ne se rejoignent pas :
+    // une case hors de la grille est simplement ignorée.
+    // Lève out_of_range si (ligne, colonne) sort de la grille.
+    int compterVoisines(int ligne, int colonne) const;
 };
