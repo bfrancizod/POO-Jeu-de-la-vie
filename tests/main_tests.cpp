@@ -3,6 +3,7 @@
 #include "Cellule.h"
 #include "Grille.h"
 #include "RegleConway.h"
+#include "Jeu.h"
 #include <iostream>
 #include <stdexcept>
 #include <utility>
@@ -310,6 +311,7 @@ void testerComparaisonGrilles()
 void testerRegleConway()
 {
     RegleConway regle;
+    const Regle& base = regle; // Même objet, interrogé via son interface abstraite.
     // Résultats écrits à partir de l'énoncé, indépendamment du code testé.
     // Chaque indice représente un nombre de voisines de 0 à 8.
     const bool survieAttendue[9] = {false, false, true, true, false, false, false, false, false};
@@ -319,7 +321,45 @@ void testerRegleConway()
             "survie ou mort d'une cellule vivante");
         verifier(regle.calculer(false, nbVoisines) == naissanceAttendue[nbVoisines],
             "naissance ou maintien d'une cellule morte");
+        verifier(base.calculer(true, nbVoisines) == survieAttendue[nbVoisines],
+            "survie ou mort via Regle");
+        verifier(base.calculer(false, nbVoisines) == naissanceAttendue[nbVoisines],
+            "naissance ou maintien via Regle");
     }
+}
+
+// Vérifie l'état initial, la propriété de la règle et le refus des paramètres invalides.
+void testerInitialisationJeu()
+{
+    Grille initiale(2, 5);
+    initiale.definirEtat(1, 4, true);
+    auto regle = std::make_unique<RegleConway>();
+    const Jeu jeu(initiale, std::move(regle), 10);
+    verifier(!regle, "la regle a ete transferee au jeu");
+    verifier(jeu.getIteration() == 0, "compteur initial a zero");
+    verifier(jeu.getGrille().identique(initiale), "grille initiale conservee");
+    initiale.definirEtat(1, 4, false);
+    verifier(jeu.getGrille().cellule(1, 4).estVivante(), "jeu independant de la grille fournie");
+    const Grille& premiere = jeu.getGrille();
+    const Grille& seconde = jeu.getGrille();
+    verifier(&premiere == &seconde, "lecture de la grille du jeu sans copie");
+
+    const Jeu zero(initiale, std::make_unique<RegleConway>(), 0);
+    verifier(zero.getIteration() == 0 && zero.getGrille().identique(initiale), "limite zero acceptee");
+    bool regleRefusee = false;
+    try {
+        Jeu invalide(initiale, nullptr, 10);
+    } catch (const std::invalid_argument&) {
+        regleRefusee = true;
+    }
+    verifier(regleRefusee, "regle nulle refusee");
+    bool limiteRefusee = false;
+    try {
+        Jeu invalide(initiale, std::make_unique<RegleConway>(), -1);
+    } catch (const std::invalid_argument&) {
+        limiteRefusee = true;
+    }
+    verifier(limiteRefusee, "limite negative refusee");
 }
 
 // Le statut reste non nul dès qu'au moins une vérification échoue.
@@ -334,6 +374,7 @@ int main()
     testerComptageVoisines();
     testerComparaisonGrilles();
     testerRegleConway();
+    testerInitialisationJeu();
     std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
     if (nbEchecs > 0) {
         return 1;
