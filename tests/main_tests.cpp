@@ -435,6 +435,7 @@ void testerFichiersIntegres();
 void testerModeExecutionIntegre();
 void testerVerificateurParametrable();
 void testerMotifsReference();
+void testerBonus();
 
 // Le statut reste non nul dès qu'au moins une vérification échoue.
 int main()
@@ -456,6 +457,7 @@ int main()
     testerModeExecutionIntegre();
     testerVerificateurParametrable();
     testerMotifsReference();
+    testerBonus();
     std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
     if (nbEchecs > 0) {
         return 1;

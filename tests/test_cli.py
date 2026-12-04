@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory(prefix="poo-cli-") as temporaire:
     executer(["--help"], 0)
     executer([], 1)
     erreurs = [
-        ["--inconnue"], ["--iterations"], ["--iterations", "-1"],
+        ["--torique", "--torique"], ["--inconnue"], ["--iterations"], ["--iterations", "-1"],
         ["--iterations", "2.5"], ["--iterations", "3abc"], ["--iterations", ""],
         ["--iterations", "999999999999999999999"], ["--iterations", "1", "--iterations", "2"],
         ["--console", "--graphique"], ["--console", "--console"], ["--delai", "200"],
@@ -64,5 +64,13 @@ with tempfile.TemporaryDirectory(prefix="poo-cli-") as temporaire:
     attendu = ("5 10\n0 0 0 0 0 0 0 0 0 0\n0 0 0 1 0 0 0 0 0 0\n"
                "0 0 0 0 1 0 0 0 0 0\n0 0 1 1 1 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0\n")
     verifier((dossier / "planeur_out/iteration_4.txt").read_text() == attendu, "export planeur t=4 exact")
+
+with tempfile.TemporaryDirectory(prefix="poo-torique-") as temporaire:
+    dossier = pathlib.Path(temporaire)
+    entree = dossier / "coins.txt"
+    entree.write_text("5 5\n0 0 0 0 1\n0 0 0 0 0\n0 0 0 0 0\n0 0 0 0 0\n1 0 0 0 1\n")
+    executer([entree, "--torique", "--iterations", "1"], 0)
+    attendu = "5 5\n1 0 0 0 1\n0 0 0 0 0\n0 0 0 0 0\n0 0 0 0 0\n1 0 0 0 1\n"
+    verifier((dossier / "coins_out/iteration_1.txt").read_text() == attendu, "export torique exact")
 
 print(f"{CONTROLES} contrôles CLI, 0 échec")

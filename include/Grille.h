@@ -7,13 +7,17 @@ class Grille {
 private:
     int lignes; // Nombre de lignes, strictement positif.
     int colonnes; // Nombre de colonnes, strictement positif.
+    bool torique; // Si vrai, les bords opposés sont reliés.
     std::vector<std::vector<Cellule>> cellules; // Chaque ligne contient ses cellules.
     // Vérifie les quatre bornes avant un accès à la matrice.
     bool coordonneesValides(int ligne, int colonne) const;
 public:
     // Construit une grille morte, limitée à un million de cellules.
     // Refuse des dimensions nulles, négatives ou trop grandes.
-    Grille(int lignes, int colonnes);
+    Grille(int lignes, int colonnes, bool torique = false);
+    // Consulte ou choisit le raccordement des bords, sans changer les cellules.
+    bool estTorique() const;
+    void definirTorique(bool valeur);
     // Renvoient les dimensions sans modifier la grille.
     int getLignes() const;
     int getColonnes() const;
@@ -25,8 +29,8 @@ public:
     // sortent de la grille.
     void definirEtat(int ligne, int colonne, bool vivant);
     // Compte les voisines vivantes parmi les huit cases qui entourent (ligne, colonne).
-    // La cellule elle-même n'est pas comptée. Les bords ne se rejoignent pas :
-    // une case hors de la grille est simplement ignorée.
+    // En mode classique, ignore les cases hors grille. En mode torique, rejoint
+    // le bord opposé. Exclut le centre et compte chaque voisine distincte une fois.
     // Lève out_of_range si (ligne, colonne) sort de la grille.
     int compterVoisines(int ligne, int colonne) const;
     // Compare deux grilles : mêmes dimensions et mêmes cellules vivantes aux mêmes places.

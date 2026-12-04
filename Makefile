@@ -4,7 +4,7 @@ CXXFLAGS = -std=c++17 -Wall -Wextra -Wpedantic -Iinclude -g
 SOURCES = src/EtatVivant.cpp src/EtatMort.cpp src/Cellule.cpp src/Grille.cpp \
           src/RegleConway.cpp src/Jeu.cpp src/GestionFichier.cpp src/ModeConsole.cpp
 ENTETES = $(filter-out include/ModeGraphique.h,$(wildcard include/*.h))
-TESTS = tests/main_tests.cpp tests/tests_fichiers.cpp tests/tests_motifs.cpp tests/Tests.cpp
+TESTS = tests/main_tests.cpp tests/tests_fichiers.cpp tests/tests_motifs.cpp tests/tests_bonus.cpp tests/Tests.cpp
 
 # Seule la cible graphique utilise ces bibliothèques. API SFML 3, testée en 3.1.0.
 SFML_DISPONIBLE := $(shell pkg-config --atleast-version=3.0 sfml-graphics 2>/dev/null && echo oui)

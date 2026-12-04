@@ -10,7 +10,7 @@
 <polyline points="130,230 460,230" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)"/>
 <text x="295.0" y="222.0" font-family="Noto Sans" font-size="17" fill="#475569">avancer()</text>
 <polyline points="460,320 1665,320" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)"/>
-<text x="1062.5" y="312.0" font-family="Noto Sans" font-size="17" fill="#475569">construire Grille(lignes, colonnes)</text>
+<text x="1062.5" y="312.0" font-family="Noto Sans" font-size="17" fill="#475569">construire Grille(lignes, colonnes, torique)</text>
 <polyline points="460,430 790,430" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)"/>
 <text x="625.0" y="422.0" font-family="Noto Sans" font-size="17" fill="#475569">compterVoisines(l, c) → nombre</text>
 <polyline points="460,510 790,510" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)"/>

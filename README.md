@@ -94,5 +94,14 @@ Les résultats détaillés de validation se trouvent dans `docs/VALIDATION_SOCLE
 Les étapes 39 à 46 terminent le socle obligatoire ; les suppléments UML des étapes
 30 et 38 sont conservés comme détails historiques, en plus des trois diagrammes finaux.
 
-Les bonus (torique, obstacles, motifs clavier, parallélisation) ne sont pas réalisés.
+Le bonus torique est disponible. Les obstacles, motifs clavier et la parallélisation restent à réaliser.
 Les deux étudiants doivent relire, exécuter et savoir expliquer tout le programme.
+
+## Bonus 47 : grille torique
+
+Ajouter `--torique` en console ou en graphique relie les bords opposés.
+Sans cette option, le voisinage classique reste inchangé. Sur les petites
+grilles, chaque voisine physique compte une seule fois ; une cellule ne se
+compte jamais elle-même. Le format des fichiers 0/1 ne change pas.
+
+Exemple : `./bin/jeu_de_la_vie grilles/planeur.txt --graphique --torique`.

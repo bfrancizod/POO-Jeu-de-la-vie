@@ -41,7 +41,7 @@ void Jeu::avancer()
     if (estTermine()) {
         return;
     }
-    Grille grilleSuivante(grille.getLignes(), grille.getColonnes());
+    Grille grilleSuivante(grille.getLignes(), grille.getColonnes(), grille.estTorique());
     // Toutes les lectures portent sur l'ancienne grille. Aucune cellule calculée
     // ne peut influencer les autres cellules de la même génération.
     for (int ligne = 0; ligne < grille.getLignes(); ++ligne) {

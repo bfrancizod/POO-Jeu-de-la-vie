@@ -1,7 +1,9 @@
 #include "Grille.h"
 #include <stdexcept>
+#include <utility>
 
-Grille::Grille(int lignes, int colonnes) : lignes(lignes), colonnes(colonnes)
+Grille::Grille(int lignes, int colonnes, bool torique)
+    : lignes(lignes), colonnes(colonnes), torique(torique)
 {
     // Vérifier avant toute allocation : une taille négative serait convertie
     // en un entier positif énorme. 1LL évite un débordement lors du produit.
@@ -13,6 +15,16 @@ Grille::Grille(int lignes, int colonnes) : lignes(lignes), colonnes(colonnes)
         // Chaque nouvelle Cellule est morte grâce à son constructeur par défaut.
         cellules[ligne].resize(colonnes);
     }
+}
+
+bool Grille::estTorique() const
+{
+    return torique;
+}
+
+void Grille::definirTorique(bool valeur)
+{
+    torique = valeur;
 }
 
 int Grille::getLignes() const
@@ -54,6 +66,10 @@ int Grille::compterVoisines(int ligne, int colonne) const
         throw std::out_of_range("Coordonnees hors de la grille.");
     }
     int nbVoisines = 0;
+    // Au maximum huit voisines. Sur les petites grilles toriques, plusieurs
+    // décalages peuvent mener à la même case : on mémorise les cases visitées.
+    std::pair<int, int> visitees[8];
+    int nbVisitees = 0;
     // On parcourt le carré 3x3 centré sur la cellule : décalages de -1, 0 et +1.
     for (int decalageLigne = -1; decalageLigne <= 1; ++decalageLigne) {
         for (int decalageColonne = -1; decalageColonne <= 1; ++decalageColonne) {
@@ -63,7 +79,21 @@ int Grille::compterVoisines(int ligne, int colonne) const
             }
             int ligneVoisine = ligne + decalageLigne;
             int colonneVoisine = colonne + decalageColonne;
-            // Au bord, une case voisine peut sortir de la grille : on l'ignore.
+            if (torique) {
+                // Ajouter la dimension avant le modulo évite un indice négatif.
+                ligneVoisine = (ligneVoisine + lignes) % lignes;
+                colonneVoisine = (colonneVoisine + colonnes) % colonnes;
+                if (ligneVoisine == ligne && colonneVoisine == colonne) continue;
+                bool dejaVisitee = false;
+                for (int indice = 0; indice < nbVisitees; ++indice) {
+                    if (visitees[indice] == std::make_pair(ligneVoisine, colonneVoisine)) {
+                        dejaVisitee = true;
+                    }
+                }
+                if (dejaVisitee) continue;
+                visitees[nbVisitees++] = {ligneVoisine, colonneVoisine};
+            }
+            // En mode classique, on ignore simplement les cases hors de la grille.
             if (coordonneesValides(ligneVoisine, colonneVoisine)
                 && cellules[ligneVoisine][colonneVoisine].estVivante()) {
                 ++nbVoisines;
@@ -77,7 +107,7 @@ bool Grille::identique(const Grille& autre) const
 {
     // Deux grilles de dimensions différentes ne peuvent pas être identiques.
     // Ce test vient en premier : il évite de lire hors des limites de l'autre grille.
-    if (lignes != autre.lignes || colonnes != autre.colonnes) {
+    if (lignes != autre.lignes || colonnes != autre.colonnes || torique != autre.torique) {
         return false;
     }
     for (int ligne = 0; ligne < lignes; ++ligne) {
