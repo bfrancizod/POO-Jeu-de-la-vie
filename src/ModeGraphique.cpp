@@ -13,6 +13,7 @@ ModeGraphique::ModeGraphique(int delaiMs) : delaiMs(delaiMs)
 bool ModeGraphique::traiterEvenements(Jeu& jeu, sf::Clock& horloge)
 {
     // SFML 3 renvoie un optional ; la boucle vide les événements sans attendre.
+    // auto laisse le compilateur déduire le type ; la boucle finit quand il n’y a plus d’événement.
     while (auto evenement = fenetre.pollEvent()) {
         if (evenement->is<sf::Event::Closed>()) {
             fenetre.close();
@@ -68,6 +69,7 @@ bool ModeGraphique::placerMotif(Jeu& jeu, int numero)
         return false;
     }
     const auto souris = sf::Mouse::getPosition(fenetre);
+    // Le centre sert d’ancre si le pointeur de la souris est hors de la fenêtre.
     int ligne = grille.getLignes() / 2;
     int colonne = grille.getColonnes() / 2;
     if (souris.x >= 0 && souris.y >= 0
@@ -93,6 +95,7 @@ void ModeGraphique::afficher(const Grille& grille)
     fenetre.setView(sf::View(sf::FloatRect({0.f, 0.f}, {largeur, hauteur})));
     const float largeurCase = largeur / grille.getColonnes();
     const float hauteurCase = hauteur / grille.getLignes();
+    // Le petit espace sépare les cases, mais disparaît si elles sont trop petites.
     float espace = 0.f;
     if (largeurCase >= 4.f && hauteurCase >= 4.f) {
         espace = 1.f;
@@ -125,6 +128,7 @@ void ModeGraphique::executer(Jeu& jeu)
 {
     fenetre.create(sf::VideoMode({900, 700}), "Jeu de la vie - iteration 0");
     fenetre.setFramerateLimit(60);
+    // Maintenir une touche ne doit pas poser le même motif à répétition.
     fenetre.setKeyRepeatEnabled(false);
     afficher(jeu.getGrille()); // La génération initiale est visible avant le premier calcul.
     sf::Clock horloge;

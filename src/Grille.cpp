@@ -73,6 +73,7 @@ void Grille::appliquerObstacles(const Grille& masque)
     if (lignes != masque.lignes || colonnes != masque.colonnes) {
         throw std::invalid_argument("Le masque d'obstacles doit avoir les dimensions de la grille.");
     }
+    // Ici, un 1 du masque signifie « bloquée », pas « rendre la cellule vivante ».
     for (int ligne = 0; ligne < lignes; ++ligne) {
         for (int colonne = 0; colonne < colonnes; ++colonne) {
             definirObstacle(ligne, colonne, masque.cellule(ligne, colonne).estVivante());
