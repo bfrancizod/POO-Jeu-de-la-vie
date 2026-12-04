@@ -46,9 +46,16 @@ void Jeu::avancer()
     // ne peut influencer les autres cellules de la même génération.
     for (int ligne = 0; ligne < grille.getLignes(); ++ligne) {
         for (int colonne = 0; colonne < grille.getColonnes(); ++colonne) {
-            int nbVoisines = grille.compterVoisines(ligne, colonne);
-            bool vivant = grille.cellule(ligne, colonne).estVivante();
-            grilleSuivante.definirEtat(ligne, colonne, regle->calculer(vivant, nbVoisines));
+            const Cellule& cellule = grille.cellule(ligne, colonne);
+            bool vivant = cellule.estVivante();
+            if (!cellule.estObstacle()) {
+                int nbVoisines = grille.compterVoisines(ligne, colonne);
+                vivant = regle->calculer(vivant, nbVoisines);
+            }
+            // Copier l'état AVANT de bloquer la nouvelle cellule : un obstacle
+            // vivant reste vivant, un obstacle mort reste mort, sans appel à la règle.
+            grilleSuivante.definirEtat(ligne, colonne, vivant);
+            grilleSuivante.definirObstacle(ligne, colonne, cellule.estObstacle());
         }
     }
     // Comparer avant le remplacement, sinon on comparerait la grille à elle-même.

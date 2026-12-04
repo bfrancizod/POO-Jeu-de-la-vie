@@ -60,6 +60,26 @@ void Grille::definirEtat(int ligne, int colonne, bool vivant)
     cellules[ligne][colonne].definirEtat(vivant);
 }
 
+void Grille::definirObstacle(int ligne, int colonne, bool valeur)
+{
+    if (!coordonneesValides(ligne, colonne)) {
+        throw std::out_of_range("Coordonnees hors de la grille.");
+    }
+    cellules[ligne][colonne].definirObstacle(valeur);
+}
+
+void Grille::appliquerObstacles(const Grille& masque)
+{
+    if (lignes != masque.lignes || colonnes != masque.colonnes) {
+        throw std::invalid_argument("Le masque d'obstacles doit avoir les dimensions de la grille.");
+    }
+    for (int ligne = 0; ligne < lignes; ++ligne) {
+        for (int colonne = 0; colonne < colonnes; ++colonne) {
+            definirObstacle(ligne, colonne, masque.cellule(ligne, colonne).estVivante());
+        }
+    }
+}
+
 int Grille::compterVoisines(int ligne, int colonne) const
 {
     if (!coordonneesValides(ligne, colonne)) {
@@ -112,10 +132,11 @@ bool Grille::identique(const Grille& autre) const
     }
     for (int ligne = 0; ligne < lignes; ++ligne) {
         for (int colonne = 0; colonne < colonnes; ++colonne) {
-            // On compare seulement vivant ou mort. Une classe peut lire les attributs
+            // On compare les états et le masque. Une classe peut lire les attributs
             // privés d'un autre objet de la même classe : autre.cellules est autorisé.
             if (cellules[ligne][colonne].estVivante()
-                != autre.cellules[ligne][colonne].estVivante()) {
+                != autre.cellules[ligne][colonne].estVivante()
+                || cellules[ligne][colonne].estObstacle() != autre.cellules[ligne][colonne].estObstacle()) {
                 return false;
             }
         }

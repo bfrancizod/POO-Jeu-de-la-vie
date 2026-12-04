@@ -26,7 +26,7 @@ int lireEntier(const std::string& texte, int minimum, int maximum)
 void afficherAide()
 {
     std::cout << "Usage : jeu_de_la_vie FICHIER [--console | --graphique]"
-              << " [--iterations N] [--delai MS] [--torique]\n"
+              << " [--iterations N] [--delai MS] [--torique] [--obstacles MASQUE]\n"
               << "Défaut : console, 100 transitions ; délai graphique 200 ms.\n"
               << "N >= 0 ; MS entre 20 et 5000. --help : cette aide.\n";
 }
@@ -48,6 +48,8 @@ int main(int argc, char* argv[])
         int delaiMs = 200;
         bool graphique = false;
         bool torique = false;
+        bool obstaclesFournis = false;
+        std::string cheminObstacles;
         bool modeFourni = false;
         bool iterationsFournies = false;
         bool delaiFourni = false;
@@ -60,6 +62,11 @@ int main(int argc, char* argv[])
             } else if (option == "--torique") {
                 if (torique) throw std::invalid_argument("--torique répété.");
                 torique = true;
+            } else if (option == "--obstacles") {
+                if (obstaclesFournis) throw std::invalid_argument("--obstacles répété.");
+                if (indice + 1 >= argc) throw std::invalid_argument("Masque manquant pour --obstacles.");
+                obstaclesFournis = true;
+                cheminObstacles = argv[++indice];
             } else if (option == "--iterations" || option == "--delai") {
                 if (indice + 1 >= argc) throw std::invalid_argument("Valeur manquante pour " + option);
                 std::string valeur = argv[++indice];
@@ -89,6 +96,9 @@ int main(int argc, char* argv[])
 #endif
         Grille grille = GestionFichier::charger(chemin);
         grille.definirTorique(torique);
+        if (obstaclesFournis) {
+            grille.appliquerObstacles(GestionFichier::charger(cheminObstacles));
+        }
         Jeu jeu(grille, std::make_unique<RegleConway>(), maxIterations);
 #ifdef AVEC_SFML
         if (graphique) {

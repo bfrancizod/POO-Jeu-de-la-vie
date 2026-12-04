@@ -2,7 +2,7 @@
 #include "EtatVivant.h"
 #include "EtatMort.h"
 
-Cellule::Cellule(bool vivant)
+Cellule::Cellule(bool vivant) : obstacle(false)
 {
     // Réutilise le changement d'état pour initialiser le pointeur dès la construction.
     definirEtat(vivant);
@@ -10,6 +10,7 @@ Cellule::Cellule(bool vivant)
 
 void Cellule::definirEtat(bool vivant)
 {
+    if (obstacle) return; // Une cellule bloquée ne peut pas changer d'état.
     // static conserve ces objets jusqu'à la fin du programme.
     // Seul le pointeur de cette cellule change, jamais les objets partagés.
     static const EtatVivant etatVivant;
@@ -25,4 +26,14 @@ bool Cellule::estVivante() const
 {
     // -> appelle la méthode de l'objet pointé ; l'appel virtuel choisit le bon état.
     return etat->estVivante();
+}
+
+bool Cellule::estObstacle() const
+{
+    return obstacle;
+}
+
+void Cellule::definirObstacle(bool valeur)
+{
+    obstacle = valeur;
 }

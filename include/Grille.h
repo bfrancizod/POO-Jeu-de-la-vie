@@ -28,12 +28,17 @@ public:
     // Les autres cellules ne changent pas. Lève out_of_range si les coordonnées
     // sortent de la grille.
     void definirEtat(int ligne, int colonne, bool vivant);
+    // Bloque ou débloque une case ; refuse les coordonnées hors limites.
+    void definirObstacle(int ligne, int colonne, bool valeur);
+    // Applique les 1 d'une grille de même taille comme masque d'obstacles.
+    // Vérifie les dimensions avant toute modification ; les états sont conservés.
+    void appliquerObstacles(const Grille& masque);
     // Compte les voisines vivantes parmi les huit cases qui entourent (ligne, colonne).
     // En mode classique, ignore les cases hors grille. En mode torique, rejoint
     // le bord opposé. Exclut le centre et compte chaque voisine distincte une fois.
     // Lève out_of_range si (ligne, colonne) sort de la grille.
     int compterVoisines(int ligne, int colonne) const;
-    // Compare deux grilles : mêmes dimensions et mêmes cellules vivantes aux mêmes places.
+    // Compare les dimensions, le mode torique, les états et les obstacles.
     // Servira à détecter qu'une grille ne change plus d'une génération à l'autre.
     bool identique(const Grille& autre) const;
 };

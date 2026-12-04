@@ -94,7 +94,7 @@ Les résultats détaillés de validation se trouvent dans `docs/VALIDATION_SOCLE
 Les étapes 39 à 46 terminent le socle obligatoire ; les suppléments UML des étapes
 30 et 38 sont conservés comme détails historiques, en plus des trois diagrammes finaux.
 
-Le bonus torique est disponible. Les obstacles, motifs clavier et la parallélisation restent à réaliser.
+Les bonus torique et obstacles sont disponibles. Les motifs clavier et la parallélisation restent à réaliser.
 Les deux étudiants doivent relire, exécuter et savoir expliquer tout le programme.
 
 ## Bonus 47 : grille torique
@@ -105,3 +105,16 @@ grilles, chaque voisine physique compte une seule fois ; une cellule ne se
 compte jamais elle-même. Le format des fichiers 0/1 ne change pas.
 
 Exemple : `./bin/jeu_de_la_vie grilles/planeur.txt --graphique --torique`.
+
+## Bonus 48 : cellules obstacles
+
+`--obstacles MASQUE` charge un second fichier au même format 0/1 et de mêmes
+ dimensions que la grille. Un 1 bloque la cellule correspondante dans son état
+initial ; un 0 la laisse évoluer. Les obstacles vivants comptent comme voisines
+vivantes. Les obstacles morts ne naissent jamais. Sans masque, rien ne change.
+Les exports décrivent toujours uniquement les états 0/1 : conserver le masque
+séparément pour rejouer la simulation. Les obstacles sont orange s'ils sont
+vivants, bleus s'ils sont morts ; les cellules libres restent claires ou sombres.
+
+Exemple : `./bin/jeu_de_la_vie grilles/planeur.txt --graphique --obstacles masque.txt`.
+Le masque doit avoir ici 5 lignes et 10 colonnes. `--torique` est compatible.

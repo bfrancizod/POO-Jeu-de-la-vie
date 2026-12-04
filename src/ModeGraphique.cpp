@@ -54,7 +54,15 @@ void ModeGraphique::afficher(const Grille& grille)
     fenetre.clear(sf::Color(24, 28, 36)); // Le fond représente les cellules mortes.
     for (int ligne = 0; ligne < grille.getLignes(); ++ligne) {
         for (int colonne = 0; colonne < grille.getColonnes(); ++colonne) {
-            if (grille.cellule(ligne, colonne).estVivante()) {
+            const Cellule& cellule = grille.cellule(ligne, colonne);
+            if (cellule.estObstacle()) {
+                // Orange : obstacle vivant ; bleu : obstacle mort.
+                if (cellule.estVivante()) rectangle.setFillColor(sf::Color(245, 158, 11));
+                else rectangle.setFillColor(sf::Color(59, 130, 246));
+            } else {
+                rectangle.setFillColor(sf::Color(235, 239, 244));
+            }
+            if (cellule.estVivante() || cellule.estObstacle()) {
                 rectangle.setPosition({colonne * largeurCase, ligne * hauteurCase});
                 fenetre.draw(rectangle); // Un seul rectangle réutilisé pour toutes les cellules.
             }

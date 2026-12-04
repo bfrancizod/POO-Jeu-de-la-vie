@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory(prefix="poo-cli-") as temporaire:
     executer(["--help"], 0)
     executer([], 1)
     erreurs = [
-        ["--torique", "--torique"], ["--inconnue"], ["--iterations"], ["--iterations", "-1"],
+        ["--obstacles"], ["--obstacles", "absent", "--obstacles", "autre"], ["--torique", "--torique"], ["--inconnue"], ["--iterations"], ["--iterations", "-1"],
         ["--iterations", "2.5"], ["--iterations", "3abc"], ["--iterations", ""],
         ["--iterations", "999999999999999999999"], ["--iterations", "1", "--iterations", "2"],
         ["--console", "--graphique"], ["--console", "--console"], ["--delai", "200"],
@@ -72,5 +72,21 @@ with tempfile.TemporaryDirectory(prefix="poo-torique-") as temporaire:
     executer([entree, "--torique", "--iterations", "1"], 0)
     attendu = "5 5\n1 0 0 0 1\n0 0 0 0 0\n0 0 0 0 0\n0 0 0 0 0\n1 0 0 0 1\n"
     verifier((dossier / "coins_out/iteration_1.txt").read_text() == attendu, "export torique exact")
+
+with tempfile.TemporaryDirectory(prefix="poo-obstacles-") as temporaire:
+    dossier = pathlib.Path(temporaire)
+    entree = dossier / "vivante.txt"
+    entree.write_text("3 3\n1 0 0\n0 0 0\n0 0 0\n")
+    masque = dossier / "masque.txt"
+    masque.write_text("2 3\n0 0 0\n0 0 0\n")
+    executer([entree, "--obstacles", masque], 1)
+    verifier(not (dossier / "vivante_out").exists(), "masque invalide : pas de sortie")
+    masque.write_text("3 3\n1 0 0\n0 1 0\n0 0 0\n")
+    executer([entree, "--obstacles", dossier / "absent.txt"], 1)
+    resultat = executer([entree, "--obstacles", masque, "--torique", "--iterations", "5"], 0)
+    verifier("stabilité" in resultat.stdout, "obstacle vivant stable en console torique")
+    verifier((dossier / "vivante_out/iteration_1.txt").read_text() == entree.read_text(), "export reste binaire sans masque")
+    verifier(len(list((dossier / "vivante_out").iterdir())) == 1, "une seule transition stable avec obstacles")
+    verifier(masque.read_text() == "3 3\n1 0 0\n0 1 0\n0 0 0\n", "masque source preserve")
 
 print(f"{CONTROLES} contrôles CLI, 0 échec")

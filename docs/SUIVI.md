@@ -10,7 +10,11 @@
   résultats et limites. Ce lot est publié sur integration/39-46-socle-final puis main.
 - Étape 47 : voisinage torique, option CLI, conservation entre générations,
   dédoublonnage des petites grilles. 247 vérifications C++ et 35 CLI réussies.
-- Étapes 48–50 : bonus non réalisés.
+- Étape 48 : masque facultatif, obstacles vivants/morts fixes, couleurs distinctes.
+  261 vérifications C++ et 45 CLI réussies ; compilation graphique SFML 3.1.
+  Deux exécutions graphiques réelles : torique et obstacles, cinq captures
+  vérifiées, couleurs conservées après stabilité et redimensionnement.
+- Étapes 49–50 : bonus non réalisés.
 
 Le code et les commentaires doivent encore être relus et maîtrisés par les deux
 étudiants avant la soutenance ; les validations automatiques ne remplacent pas
