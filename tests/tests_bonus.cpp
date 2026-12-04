@@ -1,6 +1,7 @@
 #include "Jeu.h"
 #include "RegleConway.h"
 #include <memory>
+#include <limits>
 #include <stdexcept>
 #include <utility>
 #include <vector>
@@ -111,8 +112,70 @@ void testerObstacles()
     verifier(refuse && sansMasque.identique(avant), "obstacle hors limites refuse");
 }
 
+// Les résultats sont écrits manuellement ; on vérifie aussi l'absence de pose partielle.
+void testerPlacement()
+{
+    const std::vector<std::pair<int, int>> bloc = {{0, 0}, {0, 1}, {1, 0}, {1, 1}};
+    const std::vector<std::pair<int, int>> oscillateur = {{0, 0}, {0, 1}, {0, 2}};
+    const std::vector<std::pair<int, int>> planeur = {{0, 1}, {1, 2}, {2, 0}, {2, 1}, {2, 2}};
+    Jeu jeu(Grille(8, 8), std::make_unique<RegleConway>(), 10);
+    verifier(jeu.placerMotif(0, 0, bloc), "pose du bloc acceptee");
+    Grille attendue(8, 8);
+    rendreVivantes(attendue, {{0, 0}, {0, 1}, {1, 0}, {1, 1}});
+    verifier(jeu.getGrille().identique(attendue) && jeu.getIteration() == 0, "bloc pose exactement sans generation");
+    jeu.avancer();
+    verifier(jeu.estStable(), "bloc pose devient stable");
+    verifier(jeu.placerMotif(5, 3, oscillateur), "pose apres stabilite acceptee");
+    verifier(!jeu.estTermine() && jeu.getIteration() == 1, "reprise sans remise a zero du compteur");
+    jeu.avancer();
+    rendreVivantes(attendue, {{4, 4}, {5, 4}, {6, 4}});
+    verifier(jeu.getGrille().identique(attendue), "oscillateur evolue et bloc initial conserve");
+
+    Jeu glisseur(Grille(7, 7), std::make_unique<RegleConway>(), 5);
+    verifier(glisseur.placerMotif(1, 1, planeur), "pose du planeur acceptee");
+    Grille planeurAttendu(7, 7);
+    rendreVivantes(planeurAttendu, {{1, 2}, {2, 3}, {3, 1}, {3, 2}, {3, 3}});
+    verifier(glisseur.getGrille().identique(planeurAttendu), "planeur pose exactement");
+    for (int indice = 0; indice < 4; ++indice) glisseur.avancer();
+    Grille translate(7, 7);
+    rendreVivantes(translate, {{2, 3}, {3, 4}, {4, 2}, {4, 3}, {4, 4}});
+    verifier(glisseur.getGrille().identique(translate), "planeur pose puis translate a t=4");
+
+    Grille vide(4, 4, true);
+    vide.definirObstacle(1, 1, true);
+    Jeu refuse(vide, std::make_unique<RegleConway>(), 10);
+    verifier(!refuse.placerMotif(0, 0, bloc) && refuse.getGrille().identique(vide), "obstacle mort intact et pose atomique");
+    verifier(!refuse.placerMotif(3, 3, bloc) && refuse.getGrille().identique(vide), "debordement refuse aussi en torique");
+    verifier(!refuse.placerMotif(-1, 0, bloc), "ancre negative refusee");
+    verifier(!refuse.placerMotif(4, 0, bloc), "ancre hors grille refusee");
+    verifier(!refuse.placerMotif(0, 0, {}), "motif vide refuse");
+    verifier(!refuse.placerMotif(0, 0, {{0, 0}, {-1, 0}}), "decalage negatif refuse sans pose partielle");
+    verifier(!refuse.placerMotif(0, 0, {{0, 0}, {0, std::numeric_limits<int>::max()}}), "grand decalage refuse sans debordement entier");
+    verifier(refuse.getGrille().identique(vide), "tous les refus preservent la grille");
+    refuse.avancer();
+    verifier(refuse.estStable(), "grille vide stable avant refus");
+    verifier(!refuse.placerMotif(0, 0, bloc) && refuse.estStable(), "refus preserve aussi la stabilite");
+    verifier(refuse.placerMotif(2, 2, bloc), "pose contre le bord acceptee quand elle tient");
+    verifier(refuse.getGrille().estTorique() && refuse.getGrille().cellule(1, 1).estObstacle(), "pose preserve torique et masque");
+
+    Grille vivant(3, 3);
+    vivant.definirEtat(1, 1, true);
+    vivant.definirObstacle(1, 1, true);
+    Jeu obstacleVivant(vivant, std::make_unique<RegleConway>(), 2);
+    verifier(!obstacleVivant.placerMotif(0, 0, bloc)
+        && obstacleVivant.getGrille().identique(vivant), "obstacle vivant refuse aussi le motif");
+    Jeu limite(Grille(4, 4), std::make_unique<RegleConway>(), 1);
+    limite.avancer();
+    Grille avant = limite.getGrille();
+    verifier(!limite.placerMotif(0, 0, bloc) && limite.getGrille().identique(avant)
+        && limite.getIteration() == 1, "aucune pose apres la limite");
+    Jeu zero(Grille(4, 4), std::make_unique<RegleConway>(), 0);
+    verifier(!zero.placerMotif(0, 0, bloc), "limite zero refuse toute mutation");
+}
+
 void testerBonus()
 {
     testerTorique();
     testerObstacles();
+    testerPlacement();
 }

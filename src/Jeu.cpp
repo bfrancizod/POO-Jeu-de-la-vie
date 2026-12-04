@@ -63,3 +63,31 @@ void Jeu::avancer()
     grille = std::move(grilleSuivante);
     ++iteration; // Une seule incrémentation pour la grille entière.
 }
+
+bool Jeu::placerMotif(int ligne, int colonne, const std::vector<std::pair<int, int>>& motif)
+{
+    if (iteration >= maxIterations || motif.empty()
+        || ligne < 0 || ligne >= grille.getLignes()
+        || colonne < 0 || colonne >= grille.getColonnes()) {
+        return false;
+    }
+    // Tout vérifier AVANT de modifier. Même en mode torique, le motif ne se
+    // replie pas sur l'autre bord : une pose partielle serait difficile à prévoir.
+    for (const auto& position : motif) {
+        int decalageLigne = position.first;
+        int decalageColonne = position.second;
+        // Comparer avant l'addition évite aussi un débordement d'entier.
+        if (decalageLigne < 0 || decalageLigne >= grille.getLignes() - ligne
+            || decalageColonne < 0 || decalageColonne >= grille.getColonnes() - colonne) {
+            return false;
+        }
+        if (grille.cellule(ligne + decalageLigne, colonne + decalageColonne).estObstacle()) {
+            return false;
+        }
+    }
+    for (const auto& position : motif) {
+        grille.definirEtat(ligne + position.first, colonne + position.second, true);
+    }
+    stable = false; // Le nouvel apport de cellules doit pouvoir évoluer.
+    return true;
+}

@@ -10,7 +10,10 @@ private:
     // Dessine la grille sans la modifier ; les colonnes donnent x, les lignes donnent y.
     void afficher(const Grille& grille);
     // Traite les touches de vitesse et la fermeture ; faux signifie qu'il faut quitter.
-    bool traiterEvenements();
+    // Le moteur reçoit les placements ; l'horloge repart après une pose réussie.
+    bool traiterEvenements(Jeu& jeu, sf::Clock& horloge);
+    // Choisit le motif 1/2/3 et convertit la souris en ancre dans la grille.
+    bool placerMotif(Jeu& jeu, int numero);
 public:
     // Fixe le délai initial, sans ouvrir de fenêtre avant executer.
     explicit ModeGraphique(int delaiMs = 200);

@@ -1,4 +1,4 @@
-# Suivi du socle obligatoire
+# Suivi du projet
 
 - Étapes 01–30 : socle Git, conception, états, cellules, grille, règles et moteur.
 - Étapes 31–38 : travaux de Moussa intégrés avec corrections, console, CLI et
@@ -14,7 +14,12 @@
   261 vérifications C++ et 45 CLI réussies ; compilation graphique SFML 3.1.
   Deux exécutions graphiques réelles : torique et obstacles, cinq captures
   vérifiées, couleurs conservées après stabilité et redimensionnement.
-- Étapes 49–50 : bonus non réalisés.
+- Étape 49 : placement bloc/oscillateur/planeur au clavier et à la souris,
+  validation complète avant mutation, reprise depuis stabilité et limite conservée.
+  285 vérifications C++ et 45 CLI réussies ; compilation graphique SFML 3.1.
+  Trois exécutions graphiques réelles, neuf captures vérifiées : motifs, reprise,
+  évolution, redimensionnement, refus, ancre centrale et pavé numérique.
+- Étape 50 : parallélisation non réalisée, exclue à la demande du binôme.
 
 Le code et les commentaires doivent encore être relus et maîtrisés par les deux
 étudiants avant la soutenance ; les validations automatiques ne remplacent pas

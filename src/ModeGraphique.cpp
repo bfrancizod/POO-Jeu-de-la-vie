@@ -10,7 +10,7 @@ ModeGraphique::ModeGraphique(int delaiMs) : delaiMs(delaiMs)
     }
 }
 
-bool ModeGraphique::traiterEvenements()
+bool ModeGraphique::traiterEvenements(Jeu& jeu, sf::Clock& horloge)
 {
     // SFML 3 renvoie un optional ; la boucle vide les événements sans attendre.
     while (auto evenement = fenetre.pollEvent()) {
@@ -20,6 +20,13 @@ bool ModeGraphique::traiterEvenements()
         }
         if (const auto* touche = evenement->getIf<sf::Event::KeyPressed>()) {
             const auto code = touche->code;
+            int numero = 0;
+            if (code == sf::Keyboard::Key::Num1 || code == sf::Keyboard::Key::Numpad1) numero = 1;
+            if (code == sf::Keyboard::Key::Num2 || code == sf::Keyboard::Key::Numpad2) numero = 2;
+            if (code == sf::Keyboard::Key::Num3 || code == sf::Keyboard::Key::Numpad3) numero = 3;
+            if (numero != 0 && placerMotif(jeu, numero)) {
+                horloge.restart(); // Laisser un délai entier pour voir le motif posé.
+            }
             if (code == sf::Keyboard::Key::Escape) {
                 fenetre.close();
                 return false;
@@ -35,6 +42,30 @@ bool ModeGraphique::traiterEvenements()
         }
     }
     return true;
+}
+
+bool ModeGraphique::placerMotif(Jeu& jeu, int numero)
+{
+    // Les coordonnées indiquent seulement les cellules à rendre vivantes.
+    // Les autres cases de la grille sont conservées.
+    std::vector<std::pair<int, int>> motif;
+    if (numero == 1) motif = {{0, 0}, {0, 1}, {1, 0}, {1, 1}};
+    if (numero == 2) motif = {{0, 0}, {0, 1}, {0, 2}};
+    if (numero == 3) motif = {{0, 1}, {1, 2}, {2, 0}, {2, 1}, {2, 2}};
+    const Grille& grille = jeu.getGrille();
+    const auto taille = fenetre.getSize();
+    if (taille.x == 0 || taille.y == 0) return false;
+    const auto souris = sf::Mouse::getPosition(fenetre);
+    int ligne = grille.getLignes() / 2;
+    int colonne = grille.getColonnes() / 2;
+    if (souris.x >= 0 && souris.y >= 0
+        && static_cast<unsigned int>(souris.x) < taille.x
+        && static_cast<unsigned int>(souris.y) < taille.y) {
+        // Même découpage que le dessin, y pour les lignes et x pour les colonnes.
+        ligne = static_cast<int>(1LL * souris.y * grille.getLignes() / taille.y);
+        colonne = static_cast<int>(1LL * souris.x * grille.getColonnes() / taille.x);
+    }
+    return jeu.placerMotif(ligne, colonne, motif);
 }
 
 void ModeGraphique::afficher(const Grille& grille)
@@ -80,7 +111,7 @@ void ModeGraphique::executer(Jeu& jeu)
     sf::Clock horloge;
     while (fenetre.isOpen()) {
         const int ancienDelai = delaiMs;
-        if (!traiterEvenements()) break; // Ne pas avancer après une demande de fermeture.
+        if (!traiterEvenements(jeu, horloge)) break; // Ne pas avancer après une demande de fermeture.
         if (ancienDelai != delaiMs) horloge.restart();
         // Aucun sleep bloquant : les événements restent traités à chaque frame.
         if (!jeu.estTermine() && horloge.getElapsedTime().asMilliseconds() >= delaiMs) {
@@ -93,7 +124,8 @@ void ModeGraphique::executer(Jeu& jeu)
             if (jeu.estStable()) etat = "stable";
         }
         fenetre.setTitle("Jeu de la vie - iteration " + std::to_string(jeu.getIteration())
-            + " - delai " + std::to_string(delaiMs) + " ms - " + etat);
+            + " - delai " + std::to_string(delaiMs) + " ms - " + etat
+            + " - motifs : 1 bloc, 2 oscillateur, 3 planeur");
         afficher(jeu.getGrille());
     }
 }

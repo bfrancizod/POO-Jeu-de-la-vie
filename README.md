@@ -94,7 +94,7 @@ Les résultats détaillés de validation se trouvent dans `docs/VALIDATION_SOCLE
 Les étapes 39 à 46 terminent le socle obligatoire ; les suppléments UML des étapes
 30 et 38 sont conservés comme détails historiques, en plus des trois diagrammes finaux.
 
-Les bonus torique et obstacles sont disponibles. Les motifs clavier et la parallélisation restent à réaliser.
+Les bonus 47 à 49 (torique, obstacles et motifs clavier) sont disponibles. Le bonus 50, parallélisation, n’est pas réalisé.
 Les deux étudiants doivent relire, exécuter et savoir expliquer tout le programme.
 
 ## Bonus 47 : grille torique
@@ -109,12 +109,39 @@ Exemple : `./bin/jeu_de_la_vie grilles/planeur.txt --graphique --torique`.
 ## Bonus 48 : cellules obstacles
 
 `--obstacles MASQUE` charge un second fichier au même format 0/1 et de mêmes
- dimensions que la grille. Un 1 bloque la cellule correspondante dans son état
+dimensions que la grille. Un 1 bloque la cellule correspondante dans son état
 initial ; un 0 la laisse évoluer. Les obstacles vivants comptent comme voisines
 vivantes. Les obstacles morts ne naissent jamais. Sans masque, rien ne change.
 Les exports décrivent toujours uniquement les états 0/1 : conserver le masque
 séparément pour rejouer la simulation. Les obstacles sont orange s'ils sont
 vivants, bleus s'ils sont morts ; les cellules libres restent claires ou sombres.
 
-Exemple : `./bin/jeu_de_la_vie grilles/planeur.txt --graphique --obstacles masque.txt`.
-Le masque doit avoir ici 5 lignes et 10 colonnes. `--torique` est compatible.
+Exemple : `./bin/jeu_de_la_vie grilles/planeur.txt --graphique --obstacles grilles/obstacles_planeur.txt`.
+Ce masque de 5×10 bloque une cellule vivante et une cellule morte.
+`--torique` est compatible.
+
+## Bonus 49 : motifs au clavier
+
+Dans la fenêtre graphique, appuyer sur `1` pour un bloc 2×2, `2` pour un
+oscillateur horizontal de trois cellules, `3` pour un planeur. Les chiffres du
+pavé numérique fonctionnent aussi. L'ancre est la case sous la souris, en haut
+à gauche du rectangle du motif. Si la souris est hors fenêtre, l'ancre est la
+case centrale de la grille. Le titre rappelle les touches ; maintenir une touche
+ne répète pas la pose.
+
+La pose ajoute les cellules vivantes du motif et conserve toutes les autres
+cases. Elle est entièrement refusée si une des cellules à poser sort de la
+grille ou touche un obstacle vivant ou mort. Cette règle vaut aussi en torique :
+les motifs ne se replient pas sur les bords. Une pose réussie redémarre le
+chronomètre et relance une grille stable, sans remettre le compteur d'itérations à zéro.
+Quand la limite est atteinte, aucune pose n'est acceptée : relancer le programme
+avec une limite plus grande pour continuer à expérimenter.
+
+Pour essayer les trois motifs depuis une grille vide :
+
+```bash
+./bin/jeu_de_la_vie grilles/vide.txt --graphique --iterations 1000 --delai 500
+```
+
+La grille vide devient stable après une génération ; placer un motif relance
+le calcul. Le détail des essais des bonus figure dans `docs/VALIDATION_BONUS.md`.

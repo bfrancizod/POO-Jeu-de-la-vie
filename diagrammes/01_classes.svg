@@ -9,8 +9,8 @@
 <polyline points="1500,560 1750,560" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)" marker-start="url(#losange)"/>
 <text x="1625.0" y="552.0" font-family="Noto Sans" font-size="17" fill="#475569">1 règle</text>
 <polyline points="2075,735 2075,590" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#triangle)"/>
-<polyline points="1175,805 1175,970" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)" marker-start="url(#losange)"/>
-<text x="1175.0" y="879.5" font-family="Noto Sans" font-size="17" fill="#475569">1 grille</text>
+<polyline points="1175,840 1175,970" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)" marker-start="url(#losange)"/>
+<text x="1175.0" y="897.0" font-family="Noto Sans" font-size="17" fill="#475569">1 grille</text>
 <polyline points="1175,1430 1175,1460" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)" marker-start="url(#losange)"/>
 <text x="1175.0" y="1437.0" font-family="Noto Sans" font-size="17" fill="#475569">1..* cellules</text>
 <polyline points="1500,1540 1580,1540 1580,1320 1750,1320" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)"/>
@@ -19,7 +19,7 @@
 <polyline points="2245,1570 2245,1460 2200,1460 2200,1390" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#triangle)"/>
 <polyline points="700,1040 760,1040 760,650 850,650" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)" stroke-dasharray="8 5"/>
 <text x="775.0" y="837.0" font-family="Noto Sans" font-size="17" fill="#475569">teste</text>
-<text x="62" y="37" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Diagramme de classes — socle et bonus 47–48</text>
+<text x="62" y="37" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Diagramme de classes — socle et bonus 47–49</text>
 <rect x="50" y="80" width="600" height="190" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
 <text x="62" y="107" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">ModeConsole</text>
 <text x="62" y="131" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- dossierSortie : string</text>
@@ -29,14 +29,15 @@
 <text x="862" y="107" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">« abstraite » ModeExecution</text>
 <text x="862" y="131" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ executer(Jeu&amp;) : void = 0</text>
 <text x="862" y="155" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ virtual ~ModeExecution()</text>
-<rect x="1700" y="80" width="730" height="250" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<rect x="1700" y="80" width="730" height="280" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
 <text x="1712" y="107" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">ModeGraphique</text>
 <text x="1712" y="131" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- delaiMs : int</text>
 <text x="1712" y="155" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- fenetre : sf::RenderWindow</text>
 <text x="1712" y="179" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ ModeGraphique(delaiMs = 200)</text>
 <text x="1712" y="203" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ executer(Jeu&amp;) : void</text>
 <text x="1712" y="227" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- afficher(const Grille&amp;) : void</text>
-<text x="1712" y="251" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- traiterEvenements() : bool</text>
+<text x="1712" y="251" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- traiterEvenements(Jeu&amp;, Clock&amp;) : bool</text>
+<text x="1712" y="275" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- placerMotif(Jeu&amp;, numero) : bool</text>
 <rect x="50" y="440" width="650" height="245" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
 <text x="62" y="467" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">« statique » GestionFichier</text>
 <text x="62" y="491" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ lireDimensions(chemin, int&amp;, int&amp;)</text>
@@ -44,7 +45,7 @@
 <text x="62" y="539" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ nomDossierSortie(chemin) : string</text>
 <text x="62" y="563" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ creerDossierSortie(chemin) : string</text>
 <text x="62" y="587" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ sauvegarder(grille, dossier, N) : string</text>
-<rect x="850" y="440" width="650" height="365" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<rect x="850" y="440" width="650" height="400" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
 <text x="862" y="467" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Jeu</text>
 <text x="862" y="491" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- grille : Grille</text>
 <text x="862" y="515" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- regle : unique_ptr&lt;Regle&gt;</text>
@@ -53,10 +54,11 @@
 <text x="862" y="587" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- stable : bool</text>
 <text x="862" y="611" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ Jeu(grille, regle, maxIterations)</text>
 <text x="862" y="635" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ avancer() : void</text>
-<text x="862" y="659" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ estTermine() const : bool</text>
-<text x="862" y="683" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ estStable() const : bool</text>
-<text x="862" y="707" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ getGrille() const : const Grille&amp;</text>
-<text x="862" y="731" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ getIteration() const : int</text>
+<text x="862" y="659" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ placerMotif(l, c, offsets) : bool</text>
+<text x="862" y="683" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ estTermine() const : bool</text>
+<text x="862" y="707" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ estStable() const : bool</text>
+<text x="862" y="731" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ getGrille() const : const Grille&amp;</text>
+<text x="862" y="755" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ getIteration() const : int</text>
 <rect x="1750" y="440" width="650" height="150" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
 <text x="1762" y="467" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">« abstraite » Regle</text>
 <text x="1762" y="491" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ calculer(bool, int) const : bool = 0</text>
