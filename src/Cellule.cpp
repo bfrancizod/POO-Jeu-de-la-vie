@@ -10,7 +10,10 @@ Cellule::Cellule(bool vivant) : obstacle(false)
 
 void Cellule::definirEtat(bool vivant)
 {
-    if (obstacle) return; // Une cellule bloquée ne peut pas changer d'état.
+    // Une cellule bloquée ne peut pas changer d'état.
+    if (obstacle) {
+        return;
+    }
     // static conserve ces objets jusqu'à la fin du programme.
     // Seul le pointeur de cette cellule change, jamais les objets partagés.
     static const EtatVivant etatVivant;

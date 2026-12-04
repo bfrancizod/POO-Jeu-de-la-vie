@@ -24,3 +24,11 @@
 Le code et les commentaires doivent encore être relus et maîtrisés par les deux
 étudiants avant la soutenance ; les validations automatiques ne remplacent pas
 leur contribution et leur compréhension.
+
+## Relecture et simplification
+
+À la demande du binôme, la suite conserve uniquement trois tests de motifs,
+avec le vérificateur paramétrable. Correction de la sélection du binaire SFML
+et des dimensions non séparées, lecture des entiers simplifiée, blocs explicites.
+Les anciennes validations ont été rejouées avant leur retrait. Les résultats
+courants, les essais ponctuels et leurs limites figurent dans `RELECTURE.md`.
