@@ -61,7 +61,7 @@ structuré et commenté en français.
 
 ## État du projet
 
-En cours de développement.
+Moteur et mode console fonctionnels. Le mode graphique reste à intégrer.
 
 ## Compiler et lancer la version actuelle
 
@@ -70,17 +70,19 @@ Depuis la racine du projet :
 
 ```bash
 make
+make console
 make run
 make test
 make clean
 ```
 
 - `make` compile les fichiers sources et crée l'exécutable `bin/jeu_de_la_vie`.
-- `make run` compile si nécessaire, puis lance le programme.
-- `make test` vérifie les états, les cellules, les grilles, Conway, l'initialisation et l'évolution du jeu.
+- `make console` construit `bin/jeu_de_la_vie_console`, sans dépendance SFML.
+- `make run` simule cinq générations d’un oscillateur copié dans un dossier temporaire.
+- `make test` vérifie les états, les cellules, les grilles, Conway, le moteur, les fichiers et les arguments du programme.
 - `make clean` supprime uniquement les dossiers de compilation `bin/` et `build/`.
 
-Cette première version affiche un message d'accueil. Elle ne nécessite pas SFML.
+Cette version exécute la simulation en console. Elle ne nécessite pas SFML.
 Les tests vérifient aussi l'affectation entre cellules et la validité d'un état
 après destruction de la cellule copiée. Ils affichent le nombre de vérifications
 et d'échecs, et renvoient un statut d'erreur si un test échoue.
@@ -117,9 +119,48 @@ sont comparées avant le remplacement, puis le compteur augmente une seule fois.
 la cause de l'arrêt. Un oscillateur n'est pas confondu avec une grille stable.
 Une limite zéro n'effectue aucune transition et les appels après la fin sont sans effet.
 Les tests couvrent les limites 0/1/5, un bloc, le vide, l'oscillateur, les cellules
-isolées et l'injection d'une autre règle. Le programme principal affiche toujours
-un message d'accueil : les modes d'exécution seront intégrés dans les étapes suivantes.
+isolées et l'injection d'une autre règle. Le mode console pilote désormais ce moteur et exporte chaque génération calculée.
 Le détail UML du moteur est disponible dans `diagrammes/DETAIL_JEU_ETAPE_30.pdf`.
+
+## Exécuter en console
+
+```bash
+./bin/jeu_de_la_vie grilles/oscillateur.txt --console --iterations 5
+./bin/jeu_de_la_vie_console grilles/planeur.txt --iterations 4
+./bin/jeu_de_la_vie --help
+```
+
+Le mode console est choisi par défaut, avec au plus 100 transitions. La limite
+peut être nulle ; elle doit être un entier positif ou nul. Les options inconnues,
+répétées, contradictoires ou incomplètes sont refusées. Une erreur affiche un
+message et retourne 1 ; une exécution normale et l’aide retournent 0.
+`--graphique` est refusé avec un message explicite : cette vue sera intégrée plus tard.
+
+## Charger et exporter les grilles
+
+Le fichier contient deux dimensions positives, puis exactement une ligne par
+ligne de grille et une valeur 0 ou 1 par colonne. Espaces, tabulations, CRLF et
+blancs finaux sont acceptés ; une ligne courte, longue ou vide au milieu est refusée.
+La limite est de 1 000 000 cellules, vérifiée avant l’allocation.
+
+`grilles/planeur.txt` produit le dossier voisin `grilles/planeur_out/` et les fichiers
+`iteration_1.txt`, `iteration_2.txt`, etc., dans le même format que l’entrée. Chaque
+transition calculée est exportée, y compris la dernière stable. L’état initial
+n’est pas exporté ; avec zéro transition le dossier reste vide.
+
+Un dossier non vide, un lien symbolique ou un export existant est refusé. Déplacer
+manuellement les anciens résultats avant de relancer sur la même entrée : aucune
+suppression automatique de données utilisateur n’est effectuée. `make run` utilise
+une copie temporaire pour éviter ces collisions et affiche le chemin des résultats.
+La syntaxe CLI et le nom sans extension du dossier sont des conventions du cahier,
+pas des précisions attribuées à tort à l’énoncé officiel.
+
+`GestionFichier` ne fait que lire et écrire. `ModeConsole` pilote `Jeu` au travers
+de `ModeExecution`. `Tests::verifierGrille(initiale, attendue, iterations)` compare
+le résultat à une grille fournie sans modifier les entrées. Les tests de fichiers
+créent un dossier temporaire qui leur appartient ; ils ne suppriment aucun dossier
+du projet. Le détail UML est dans `diagrammes/DETAIL_CONSOLE_ETAPE_38.pdf` et les
+corrections apportées aux travaux de Moussa dans `docs/INTEGRATION_ETAPES_31_38.md`.
 
 ## Conception prévue
 

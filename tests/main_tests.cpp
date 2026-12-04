@@ -430,6 +430,11 @@ void testerRegleInjectee()
     verifier(jeu.getGrille().identique(Grille(3, 3)), "regle injectee effectivement utilisee");
 }
 
+// Tests de fichiers et des interfaces, regroupés dans un fichier séparé.
+void testerFichiersIntegres();
+void testerModeExecutionIntegre();
+void testerVerificateurParametrable();
+
 // Le statut reste non nul dès qu'au moins une vérification échoue.
 int main()
 {
@@ -446,6 +451,9 @@ int main()
     testerGenerationsJeu();
     testerStabilisationJeu();
     testerRegleInjectee();
+    testerFichiersIntegres();
+    testerModeExecutionIntegre();
+    testerVerificateurParametrable();
     std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
     if (nbEchecs > 0) {
         return 1;

@@ -1,0 +1,56 @@
+"""Tests de bout en bout : vrais processus, fichiers temporaires, oracles manuels."""
+import pathlib
+import shutil
+import subprocess
+import tempfile
+
+BINAIRE = pathlib.Path("bin/jeu_de_la_vie_console").resolve()
+CONTROLES = 0
+
+
+def executer(arguments, code):
+    """Exige le code réel du processus ; un plantage est aussi un échec."""
+    global CONTROLES
+    resultat = subprocess.run([str(BINAIRE), *map(str, arguments)], capture_output=True, text=True)
+    if resultat.returncode != code:
+        raise AssertionError(f"{arguments}: {resultat.returncode}, attendu {code}\n{resultat.stderr}")
+    CONTROLES += 1
+    return resultat
+
+
+def verifier(condition, message):
+    global CONTROLES
+    if not condition:
+        raise AssertionError(message)
+    CONTROLES += 1
+
+
+with tempfile.TemporaryDirectory(prefix="poo-cli-") as temporaire:
+    dossier = pathlib.Path(temporaire)
+    entree = dossier / "grille avec espaces.txt"
+    shutil.copyfile("grilles/oscillateur.txt", entree)
+    executer(["--help"], 0)
+    executer([], 1)
+    erreurs = [
+        ["--inconnue"], ["--iterations"], ["--iterations", "-1"],
+        ["--iterations", "2.5"], ["--iterations", "3abc"], ["--iterations", ""],
+        ["--iterations", "999999999999999999999"], ["--iterations", "1", "--iterations", "2"],
+        ["--console", "--graphique"], ["--console", "--console"], ["--delai", "200"],
+        ["--graphique", "--delai", "19"], ["--graphique", "--delai", "5001"],
+        ["--graphique", "--delai", "200", "--delai", "200"], ["--graphique"],
+    ]
+    for options in erreurs:
+        executer([entree, *options], 1)
+    sortie = dossier / "grille avec espaces_out"
+    verifier(not sortie.exists(), "un argument invalide ne doit pas créer de sortie")
+    executer([entree, "--iterations", "0"], 0)
+    verifier(list(sortie.iterdir()) == [], "limite zéro : aucun export")
+    executer([entree, "--console", "--iterations", "5"], 0)
+    verifier(len(list(sortie.iterdir())) == 5, "cinq exports requis")
+    verifier((sortie / "iteration_2.txt").read_text() == entree.read_text(), "oscillateur à t=2")
+    avant = (sortie / "iteration_1.txt").read_bytes()
+    executer([entree, "--iterations", "1"], 1)
+    verifier((sortie / "iteration_1.txt").read_bytes() == avant, "préserver les sorties existantes")
+    executer([dossier / "absent.txt"], 1)
+
+print(f"{CONTROLES} contrôles CLI, 0 échec")

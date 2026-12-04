@@ -1,8 +1,90 @@
+#include "GestionFichier.h"
+#include "ModeConsole.h"
+#include "RegleConway.h"
+#include <charconv>
 #include <iostream>
+#include <memory>
+#include <stdexcept>
+#include <string>
 
-// Point d'entrée provisoire : vérifier la chaîne de compilation avant le moteur.
-int main()
+namespace {
+// La conversion doit consommer tout le token : "10abc" n'est pas le nombre 10.
+int lireEntier(const std::string& texte, int minimum, int maximum)
 {
-    std::cout << "Jeu de la vie de Conway — projet POO CESI\n";
-    return 0;
+    int valeur = 0;
+    auto resultat = std::from_chars(texte.data(), texte.data() + texte.size(), valeur);
+    if (resultat.ec != std::errc() || resultat.ptr != texte.data() + texte.size()
+        || valeur < minimum || valeur > maximum) {
+        throw std::invalid_argument("Entier hors limites ou invalide : " + texte);
+    }
+    return valeur;
+}
+
+void afficherAide()
+{
+    std::cout << "Usage : jeu_de_la_vie FICHIER [--console | --graphique]"
+              << " [--iterations N] [--delai MS]\n"
+              << "Défaut : console, 100 transitions ; délai graphique 200 ms.\n"
+              << "N >= 0 ; MS entre 20 et 5000. --help : cette aide.\nMode graphique non integre dans cette version.\n";
+}
+}
+
+// Assemble les objets et transforme les exceptions en un message et un code d'échec.
+int main(int argc, char* argv[])
+{
+    try {
+        if (argc == 2 && std::string(argv[1]) == "--help") {
+            afficherAide();
+            return 0;
+        }
+        if (argc < 2 || std::string(argv[1]).rfind("--", 0) == 0) {
+            throw std::invalid_argument("Fichier d'entrée requis ; consulter --help.");
+        }
+        std::string chemin = argv[1];
+        int maxIterations = 100;
+        int delaiMs = 200;
+        bool graphique = false;
+        bool modeFourni = false;
+        bool iterationsFournies = false;
+        bool delaiFourni = false;
+        for (int indice = 2; indice < argc; ++indice) {
+            std::string option = argv[indice];
+            if (option == "--console" || option == "--graphique") {
+                if (modeFourni) throw std::invalid_argument("Modes répétés ou incompatibles.");
+                modeFourni = true;
+                graphique = option == "--graphique";
+            } else if (option == "--iterations" || option == "--delai") {
+                if (indice + 1 >= argc) throw std::invalid_argument("Valeur manquante pour " + option);
+                std::string valeur = argv[++indice];
+                if (option == "--iterations") {
+                    if (iterationsFournies) throw std::invalid_argument("--iterations répété.");
+                    iterationsFournies = true;
+                    maxIterations = lireEntier(valeur, 0, 2147483647);
+                } else {
+                    if (delaiFourni) throw std::invalid_argument("--delai répété.");
+                    delaiFourni = true;
+                    delaiMs = lireEntier(valeur, 20, 5000);
+                }
+            } else {
+                throw std::invalid_argument("Option inconnue : " + option);
+            }
+        }
+        if (delaiFourni && !graphique) {
+            throw std::invalid_argument("--delai nécessite --graphique.");
+        }
+        // La sélection du mode est polymorphe ; le moteur ne dépend pas de la vue.
+        std::unique_ptr<ModeExecution> mode;
+        if (graphique) {
+            (void)delaiMs;
+            throw std::runtime_error("Le mode graphique n'est pas encore integre a cette version.");
+        }
+        Grille grille = GestionFichier::charger(chemin);
+        Jeu jeu(grille, std::make_unique<RegleConway>(), maxIterations);
+        mode = std::make_unique<ModeConsole>(chemin);
+        mode->executer(jeu);
+        return 0;
+    } catch (const std::exception& erreur) {
+        std::cerr << "Erreur : " << erreur.what() << '\n';
+        return 1;
+    }
 }

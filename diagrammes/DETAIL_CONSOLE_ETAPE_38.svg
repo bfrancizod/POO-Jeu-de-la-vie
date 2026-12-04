@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1200"><rect width="100%" height="100%" fill="white"/>
+<defs><marker id="fleche" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#334155"/></marker><marker id="triangle" markerWidth="15" markerHeight="15" refX="14" refY="7" orient="auto"><path d="M1,1 L14,7 L1,13 Z" fill="white" stroke="#334155"/></marker><marker id="losange" markerWidth="15" markerHeight="12" refX="1" refY="6" orient="auto"><path d="M1,6 L7,1 L14,6 L7,11 Z" fill="#334155"/></marker></defs>
+<polyline points="640,150 840,150" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#triangle)"/>
+<polyline points="340,270 340,400" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)" stroke-dasharray="8 5"/>
+<text x="340.0" y="327.0" font-family="Noto Sans" font-size="17" fill="#475569">utilise</text>
+<polyline points="1215,230 1215,400" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)" stroke-dasharray="8 5"/>
+<text x="1215.0" y="307.0" font-family="Noto Sans" font-size="17" fill="#475569">pilote</text>
+<polyline points="740,920 790,920 790,650 840,650" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)" stroke-dasharray="8 5"/>
+<text x="790.0" y="777.0" font-family="Noto Sans" font-size="17" fill="#475569">teste</text>
+<text x="52" y="37" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Console et fichiers — classes intégrées aux étapes 31 à 38</text>
+<rect x="40" y="80" width="600" height="190" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="52" y="107" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">ModeConsole</text>
+<text x="52" y="131" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- dossierSortie : string</text>
+<text x="52" y="155" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ ModeConsole(chemin)</text>
+<text x="52" y="179" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ executer(Jeu&amp;) : void</text>
+<rect x="840" y="80" width="750" height="150" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="852" y="107" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Mode choisi ?</text>
+<rect x="40" y="400" width="700" height="245" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="52" y="427" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">« statique » GestionFichier</text>
+<text x="52" y="451" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ lireDimensions(chemin, int&amp;, int&amp;)</text>
+<text x="52" y="475" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ charger(chemin) : Grille</text>
+<text x="52" y="499" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ nomDossierSortie(chemin) : string</text>
+<text x="52" y="523" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ creerDossierSortie(chemin) : string</text>
+<text x="52" y="547" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ sauvegarder(grille, dossier, N) : string</text>
+<rect x="840" y="400" width="750" height="365" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="852" y="427" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Jeu</text>
+<text x="852" y="451" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- grille : Grille</text>
+<text x="852" y="475" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- regle : unique_ptr&lt;Regle&gt;</text>
+<text x="852" y="499" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- iteration : int</text>
+<text x="852" y="523" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- maxIterations : int</text>
+<text x="852" y="547" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- stable : bool</text>
+<text x="852" y="571" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ Jeu(grille, regle, maxIterations)</text>
+<text x="852" y="595" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ avancer() : void</text>
+<text x="852" y="619" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ estTermine() const : bool</text>
+<text x="852" y="643" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ estStable() const : bool</text>
+<text x="852" y="667" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ getGrille() const : const Grille&amp;</text>
+<text x="852" y="691" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ getIteration() const : int</text>
+<rect x="40" y="850" width="700" height="150" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="52" y="877" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">« statique » Tests</text>
+<text x="52" y="901" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ verifierGrille(initiale, attendue, t)</text>
+<text x="52" y="925" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">  : bool</text>
+<text x="52" y="1127" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Les méthodes de GestionFichier et Tests sont statiques ; Jeu ne dépend pas des modes.</text>
+</svg>

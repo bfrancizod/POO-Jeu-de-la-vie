@@ -1,28 +1,36 @@
-# Commandes disponibles, même si un fichier porte le même nom.
-.PHONY: all run clean test
+# Variables simples pour ne pas répéter les longues commandes de compilation.
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra -Wpedantic -Iinclude -g
+SOURCES = src/EtatVivant.cpp src/EtatMort.cpp src/Cellule.cpp src/Grille.cpp \
+          src/RegleConway.cpp src/Jeu.cpp src/GestionFichier.cpp src/ModeConsole.cpp
+# Une modification d'un en-tête déclenche la recompilation.
+ENTETES = $(wildcard include/*.h)
 
-# Par défaut, make construit l'exécutable du projet.
+.PHONY: all console run test clean
 all: bin/jeu_de_la_vie
+console: bin/jeu_de_la_vie_console
 
-# Recompile si une source ou un en-tête a changé, ou si l'exécutable manque.
-# -std=c++17 choisit C++17 ; les options -W activent les avertissements.
-# -Iinclude indique le dossier des en-têtes ; -g aide au débogage.
-bin/jeu_de_la_vie: src/main.cpp src/EtatVivant.cpp src/EtatMort.cpp src/Cellule.cpp src/Grille.cpp src/RegleConway.cpp src/Jeu.cpp include/EtatCellule.h include/EtatVivant.h include/EtatMort.h include/Cellule.h include/Grille.h include/Regle.h include/RegleConway.h include/Jeu.h
+bin/jeu_de_la_vie_console: src/main.cpp $(SOURCES) $(ENTETES)
 	mkdir -p bin
-	g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude -g src/main.cpp src/EtatVivant.cpp src/EtatMort.cpp src/Cellule.cpp src/Grille.cpp src/RegleConway.cpp src/Jeu.cpp -o bin/jeu_de_la_vie
+	$(CXX) $(CXXFLAGS) src/main.cpp $(SOURCES) -o bin/jeu_de_la_vie_console
 
-# Compile si nécessaire, puis lance le programme.
+# À cette étape, le programme par défaut est aussi la version console.
+bin/jeu_de_la_vie: bin/jeu_de_la_vie_console
+	cp bin/jeu_de_la_vie_console bin/jeu_de_la_vie
+
+# Démonstration sur une copie : les anciennes sorties ne sont jamais effacées.
 run: all
-	./bin/jeu_de_la_vie
+	@dossier=$$(mktemp -d) && cp grilles/oscillateur.txt "$$dossier/oscillateur.txt" && \
+	./bin/jeu_de_la_vie "$$dossier/oscillateur.txt" --iterations 5
 
-# Les tests ont leur propre main, séparé du programme principal.
-bin/tests: tests/main_tests.cpp src/EtatVivant.cpp src/EtatMort.cpp src/Cellule.cpp src/Grille.cpp src/RegleConway.cpp src/Jeu.cpp include/EtatCellule.h include/EtatVivant.h include/EtatMort.h include/Cellule.h include/Grille.h include/Regle.h include/RegleConway.h include/Jeu.h
+bin/tests: tests/main_tests.cpp tests/tests_fichiers.cpp tests/Tests.cpp tests/Tests.h $(SOURCES) $(ENTETES)
 	mkdir -p bin
-	g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude -g tests/main_tests.cpp src/EtatVivant.cpp src/EtatMort.cpp src/Cellule.cpp src/Grille.cpp src/RegleConway.cpp src/Jeu.cpp -o bin/tests
+	$(CXX) $(CXXFLAGS) tests/main_tests.cpp tests/tests_fichiers.cpp tests/Tests.cpp $(SOURCES) -o bin/tests
 
-test: bin/tests
+test: bin/tests console
 	./bin/tests
+	python3 tests/test_cli.py
 
-# Supprime uniquement les dossiers réservés aux fichiers de compilation.
+# Uniquement les fichiers de compilation, jamais les grilles ni leurs sorties.
 clean:
 	rm -rf bin build
