@@ -1,0 +1,15 @@
+# Suivi du socle obligatoire
+
+- Étapes 01–30 : socle Git, conception, états, cellules, grille, règles et moteur.
+- Étapes 31–38 : travaux de Moussa intégrés avec corrections, console, CLI et
+  vérificateur de grille ; fusion 17043fe, 228 contrôles C++ et 26 CLI à ce stade.
+- Étapes 39–46 : motifs paramétrables complétés, régression planeur et exports,
+  interface SFML 3, événements et cadence non bloquante, mise à jour des UML et
+  validation du socle. 236 contrôles C++ et 32 CLI réussis, six exécutions graphiques
+  réelles terminées normalement. Voir VALIDATION_SOCLE.md pour les commandes,
+  résultats et limites. Ce lot est publié sur integration/39-46-socle-final puis main.
+- Étapes 47–50 : bonus non réalisés, à décider séparément après relecture du socle.
+
+Le code et les commentaires doivent encore être relus et maîtrisés par les deux
+étudiants avant la soutenance ; les validations automatiques ne remplacent pas
+leur contribution et leur compréhension.

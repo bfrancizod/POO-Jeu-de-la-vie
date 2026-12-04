@@ -52,5 +52,17 @@ with tempfile.TemporaryDirectory(prefix="poo-cli-") as temporaire:
     executer([entree, "--iterations", "1"], 1)
     verifier((sortie / "iteration_1.txt").read_bytes() == avant, "préserver les sorties existantes")
     executer([dossier / "absent.txt"], 1)
+    bloc = dossier / "bloc.txt"
+    shutil.copyfile("grilles/bloc.txt", bloc)
+    resultat = executer([bloc], 0)
+    verifier("stabilité" in resultat.stdout, "cause d'arrêt stable")
+    verifier(len(list((dossier / "bloc_out").iterdir())) == 1, "une transition pour un bloc")
+    verifier((dossier / "bloc_out/iteration_1.txt").read_text() == bloc.read_text(), "export stable exact")
+    planeur = dossier / "planeur.txt"
+    shutil.copyfile("grilles/planeur.txt", planeur)
+    executer([planeur, "--iterations", "4"], 0)
+    attendu = ("5 10\n0 0 0 0 0 0 0 0 0 0\n0 0 0 1 0 0 0 0 0 0\n"
+               "0 0 0 0 1 0 0 0 0 0\n0 0 1 1 1 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0\n")
+    verifier((dossier / "planeur_out/iteration_4.txt").read_text() == attendu, "export planeur t=4 exact")
 
 print(f"{CONTROLES} contrôles CLI, 0 échec")

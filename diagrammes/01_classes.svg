@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2500" height="1880"><rect width="100%" height="100%" fill="white"/>
+<defs><marker id="fleche" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#334155"/></marker><marker id="triangle" markerWidth="15" markerHeight="15" refX="14" refY="7" orient="auto"><path d="M1,1 L14,7 L1,13 Z" fill="white" stroke="#334155"/></marker><marker id="losange" markerWidth="15" markerHeight="12" refX="1" refY="6" orient="auto"><path d="M1,6 L7,1 L14,6 L7,11 Z" fill="#334155"/></marker></defs>
+<polyline points="650,150 850,150" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#triangle)"/>
+<polyline points="1700,150 1450,150" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#triangle)"/>
+<polyline points="1150,230 1150,440" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)" stroke-dasharray="8 5"/>
+<text x="1150.0" y="327.0" font-family="Noto Sans" font-size="17" fill="#475569">pilote</text>
+<polyline points="350,270 350,440" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)" stroke-dasharray="8 5"/>
+<text x="350.0" y="347.0" font-family="Noto Sans" font-size="17" fill="#475569">utilise</text>
+<polyline points="1500,560 1750,560" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)" marker-start="url(#losange)"/>
+<text x="1625.0" y="552.0" font-family="Noto Sans" font-size="17" fill="#475569">1 règle</text>
+<polyline points="2075,735 2075,590" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#triangle)"/>
+<polyline points="1175,805 1175,970" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)" marker-start="url(#losange)"/>
+<text x="1175.0" y="879.5" font-family="Noto Sans" font-size="17" fill="#475569">1 grille</text>
+<polyline points="1175,1310 1175,1460" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)" marker-start="url(#losange)"/>
+<text x="1175.0" y="1377.0" font-family="Noto Sans" font-size="17" fill="#475569">1..* cellules</text>
+<polyline points="1500,1540 1580,1540 1580,1320 1750,1320" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)"/>
+<text x="1625.0" y="1422.0" font-family="Noto Sans" font-size="17" fill="#475569">état partagé 1</text>
+<polyline points="1815,1570 1815,1460 1940,1460 1940,1390" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#triangle)"/>
+<polyline points="2245,1570 2245,1460 2200,1460 2200,1390" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#triangle)"/>
+<polyline points="700,1040 760,1040 760,650 850,650" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)" stroke-dasharray="8 5"/>
+<text x="775.0" y="837.0" font-family="Noto Sans" font-size="17" fill="#475569">teste</text>
+<text x="62" y="37" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Diagramme de classes — socle final, sans bonus</text>
+<rect x="50" y="80" width="600" height="190" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="62" y="107" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">ModeConsole</text>
+<text x="62" y="131" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- dossierSortie : string</text>
+<text x="62" y="155" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ ModeConsole(chemin)</text>
+<text x="62" y="179" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ executer(Jeu&amp;) : void</text>
+<rect x="850" y="80" width="600" height="150" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="862" y="107" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">« abstraite » ModeExecution</text>
+<text x="862" y="131" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ executer(Jeu&amp;) : void = 0</text>
+<text x="862" y="155" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ virtual ~ModeExecution()</text>
+<rect x="1700" y="80" width="730" height="250" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="1712" y="107" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">ModeGraphique</text>
+<text x="1712" y="131" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- delaiMs : int</text>
+<text x="1712" y="155" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- fenetre : sf::RenderWindow</text>
+<text x="1712" y="179" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ ModeGraphique(delaiMs = 200)</text>
+<text x="1712" y="203" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ executer(Jeu&amp;) : void</text>
+<text x="1712" y="227" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- afficher(const Grille&amp;) : void</text>
+<text x="1712" y="251" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- traiterEvenements() : bool</text>
+<rect x="50" y="440" width="650" height="245" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="62" y="467" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">« statique » GestionFichier</text>
+<text x="62" y="491" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ lireDimensions(chemin, int&amp;, int&amp;)</text>
+<text x="62" y="515" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ charger(chemin) : Grille</text>
+<text x="62" y="539" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ nomDossierSortie(chemin) : string</text>
+<text x="62" y="563" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ creerDossierSortie(chemin) : string</text>
+<text x="62" y="587" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ sauvegarder(grille, dossier, N) : string</text>
+<rect x="850" y="440" width="650" height="365" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="862" y="467" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Jeu</text>
+<text x="862" y="491" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- grille : Grille</text>
+<text x="862" y="515" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- regle : unique_ptr&lt;Regle&gt;</text>
+<text x="862" y="539" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- iteration : int</text>
+<text x="862" y="563" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- maxIterations : int</text>
+<text x="862" y="587" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- stable : bool</text>
+<text x="862" y="611" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ Jeu(grille, regle, maxIterations)</text>
+<text x="862" y="635" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ avancer() : void</text>
+<text x="862" y="659" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ estTermine() const : bool</text>
+<text x="862" y="683" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ estStable() const : bool</text>
+<text x="862" y="707" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ getGrille() const : const Grille&amp;</text>
+<text x="862" y="731" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ getIteration() const : int</text>
+<rect x="1750" y="440" width="650" height="150" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="1762" y="467" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">« abstraite » Regle</text>
+<text x="1762" y="491" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ calculer(bool, int) const : bool = 0</text>
+<text x="1762" y="515" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ virtual ~Regle()</text>
+<rect x="1750" y="735" width="650" height="125" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="1762" y="762" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">RegleConway</text>
+<text x="1762" y="786" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ calculer(bool, int) const : bool</text>
+<rect x="50" y="970" width="650" height="150" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="62" y="997" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">« statique » Tests</text>
+<text x="62" y="1021" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ verifierGrille(initiale, attendue, t)</text>
+<text x="62" y="1045" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">  : bool</text>
+<rect x="850" y="970" width="650" height="340" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="862" y="997" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Grille</text>
+<text x="862" y="1021" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- lignes, colonnes : int</text>
+<text x="862" y="1045" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- cellules : vector&lt;vector&lt;Cellule&gt;&gt;</text>
+<text x="862" y="1069" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- coordonneesValides(l, c) const : bool</text>
+<text x="862" y="1093" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ Grille(lignes, colonnes)</text>
+<text x="862" y="1117" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ getLignes() const : int</text>
+<text x="862" y="1141" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ getColonnes() const : int</text>
+<text x="862" y="1165" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ cellule(l, c) const : const Cellule&amp;</text>
+<text x="862" y="1189" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ definirEtat(l, c, bool) : void</text>
+<text x="862" y="1213" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ compterVoisines(l, c) const : int</text>
+<text x="862" y="1237" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ identique(const Grille&amp;) const : bool</text>
+<rect x="850" y="1460" width="650" height="175" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="862" y="1487" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Cellule</text>
+<text x="862" y="1511" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">- etat : const EtatCellule*</text>
+<text x="862" y="1535" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ Cellule(vivant = false)</text>
+<text x="862" y="1559" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ estVivante() const : bool</text>
+<text x="862" y="1583" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ definirEtat(bool) : void</text>
+<rect x="1750" y="1240" width="650" height="150" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="1762" y="1267" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">« abstraite » EtatCellule</text>
+<text x="1762" y="1291" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ estVivante() const : bool = 0</text>
+<text x="1762" y="1315" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ virtual ~EtatCellule()</text>
+<rect x="1620" y="1570" width="390" height="125" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="1632" y="1597" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">EtatVivant</text>
+<text x="1632" y="1621" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ estVivante() const : bool</text>
+<rect x="2050" y="1570" width="390" height="125" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="2062" y="1597" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">EtatMort</text>
+<text x="2062" y="1621" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="normal" fill="#0f172a">+ estVivante() const : bool</text>
+<text x="62" y="1797" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Losange plein : propriété ; triangle vide : héritage ; pointillés : dépendance.</text>
+<text x="62" y="1837" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Les états sont immuables et partagés. Signatures abrégées ; const respecte les sources.</text>
+</svg>

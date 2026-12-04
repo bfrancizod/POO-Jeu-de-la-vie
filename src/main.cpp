@@ -1,5 +1,8 @@
 #include "GestionFichier.h"
 #include "ModeConsole.h"
+#ifdef AVEC_SFML
+#include "ModeGraphique.h"
+#endif
 #include "RegleConway.h"
 #include <charconv>
 #include <iostream>
@@ -25,7 +28,7 @@ void afficherAide()
     std::cout << "Usage : jeu_de_la_vie FICHIER [--console | --graphique]"
               << " [--iterations N] [--delai MS]\n"
               << "Défaut : console, 100 transitions ; délai graphique 200 ms.\n"
-              << "N >= 0 ; MS entre 20 et 5000. --help : cette aide.\nMode graphique non integre dans cette version.\n";
+              << "N >= 0 ; MS entre 20 et 5000. --help : cette aide.\n";
 }
 }
 
@@ -74,13 +77,22 @@ int main(int argc, char* argv[])
         }
         // La sélection du mode est polymorphe ; le moteur ne dépend pas de la vue.
         std::unique_ptr<ModeExecution> mode;
+#ifndef AVEC_SFML
         if (graphique) {
             (void)delaiMs;
-            throw std::runtime_error("Le mode graphique n'est pas encore integre a cette version.");
+            throw std::runtime_error("Ce binaire ne contient pas SFML ; utiliser la cible graphique.");
         }
+#endif
         Grille grille = GestionFichier::charger(chemin);
         Jeu jeu(grille, std::make_unique<RegleConway>(), maxIterations);
-        mode = std::make_unique<ModeConsole>(chemin);
+#ifdef AVEC_SFML
+        if (graphique) {
+            mode = std::make_unique<ModeGraphique>(delaiMs);
+        } else
+#endif
+        {
+            mode = std::make_unique<ModeConsole>(chemin);
+        }
         mode->executer(jeu);
         return 0;
     } catch (const std::exception& erreur) {

@@ -1,174 +1,98 @@
-# Jeu de la vie - Projet POO CESI
+# Jeu de la vie — Projet POO CESI
 
-## Présentation du projet
+Binôme : Bastien FRANCIZOD et Moussa Idriss DIAKITE.
 
-Ce projet est réalisé dans le cadre du module
-de programmation orientée objet du CESI.
+Le programme simule le jeu de la vie de Conway en C++17. Une cellule morte naît
+avec trois voisines ; une cellule vivante survit avec deux ou trois voisines.
+Les huit positions adjacentes sont examinées, diagonales comprises, sans
+rebouclage aux bords. Toutes les cellules évoluent simultanément.
 
-L'objectif est de développer le jeu de la vie
-de Conway en langage C++.
+## Compiler
 
-## Membres du binôme
+Prérequis : `g++` compatible C++17, GNU Make et Python 3 pour les tests CLI.
+Le moteur, la console et les tests métier ne dépendent pas de SFML.
 
-- Bastien FRANCIZOD
-- Moussa Idriss DIAKITE
+```bash
+make console     # bin/jeu_de_la_vie_console, sans SFML
+make test        # tests C++ puis tests des arguments et exports
+make             # bin/jeu_de_la_vie : graphique si SFML 3 est disponible
+make graphique   # exige SFML 3 et ses fichiers pkg-config
+make clean       # supprime uniquement bin/ et build/
+```
 
-## Fonctionnement du jeu
+La vue utilise l'API SFML 3, testée avec SFML 3.1.0. SFML 2 n'est pas prise en
+charge. Vérifier la dépendance avec `pkg-config --modversion sfml-graphics`.
+Après un changement de configuration SFML, lancer `make clean` avant de reconstruire.
 
-Le jeu de la vie est un automate cellulaire.
-Chaque cellule peut être vivante ou morte.
+## Exécuter
 
-Son évolution dépend du nombre de cellules
-vivantes présentes autour d'elle.
-
-## Fonctionnalités prévues
-
-- Chargement d'une grille depuis un fichier.
-- Calcul des générations successives.
-- Détection de la stabilisation.
-- Limitation du nombre d'iterations.
-- Exécution en mode console.
-- Export des générations dans des fichiers.
-- Interface graphique avec SFML.
-- Réglage de la vitesse de simulation.
-- Tests unitaires.
-
-## Fonctionnalités bonus envisagées
-
-- Grille torique.
-- Cellules obstacles.
-- Placement de motifs.
-- Parallélisation des calculs.
-
-## Technologies utilisées
-
-- C++17
-- SFML
-- Git et GitHub
-- Makefile
-- UML
-- Visual Studio Code
-
-## Méthode de développement
-
-Le projet est développé progressivement.
-
-Chaque fonctionnalité est testée avant
-d'être enregistrée dans un commit Git.
-
-Le code doit rester simple, lisible,
-structuré et commenté en français.
-
-## État du projet
-
-Moteur et mode console fonctionnels. Le mode graphique reste à intégrer.
-
-## Compiler et lancer la version actuelle
-
-Prérequis : un compilateur `g++` compatible C++17 et l'outil `make`.
 Depuis la racine du projet :
 
 ```bash
-make
-make console
-make run
-make test
-make clean
-```
-
-- `make` compile les fichiers sources et crée l'exécutable `bin/jeu_de_la_vie`.
-- `make console` construit `bin/jeu_de_la_vie_console`, sans dépendance SFML.
-- `make run` simule cinq générations d’un oscillateur copié dans un dossier temporaire.
-- `make test` vérifie les états, les cellules, les grilles, Conway, le moteur, les fichiers et les arguments du programme.
-- `make clean` supprime uniquement les dossiers de compilation `bin/` et `build/`.
-
-Cette version exécute la simulation en console. Elle ne nécessite pas SFML.
-Les tests vérifient aussi l'affectation entre cellules et la validité d'un état
-après destruction de la cellule copiée. Ils affichent le nombre de vérifications
-et d'échecs, et renvoient un statut d'erreur si un test échoue.
-
-La classe `Grille` construit un rectangle de cellules mortes. Les dimensions
-doivent être positives et le total est limité à 1 000 000 cellules pour borner
-la mémoire utilisée. `getLignes()` et `getColonnes()` donnent ses dimensions.
-`cellule(ligne, colonne)` consulte une cellule sans la copier ni permettre de la
-modifier. Les indices commencent à zéro ; un accès hors limites est refusé avec
-une exception. `definirEtat(ligne, colonne, vivant)` change uniquement la cellule
-indiquée : `true` la rend vivante et `false` la rend morte. L'écriture contrôle
-les coordonnées comme la lecture.
-
-`compterVoisines(ligne, colonne)` compte les cellules vivantes autour d'une
-position, diagonales comprises, sans compter la cellule elle-même. Les positions
-hors grille sont ignorées : les bords opposés ne se rejoignent pas.
-`identique(autre)` vérifie que deux grilles ont les mêmes dimensions et les mêmes
-états à chaque position. Ces méthodes serviront au futur moteur de simulation.
-
-`RegleConway`, qui hérite de `Regle`, calcule l'état suivant d'une cellule : une
-cellule vivante survit avec deux ou trois voisines ; une cellule morte naît avec
-exactement trois voisines. Cette règle ne lit ni ne modifie la grille.
-Les tests comparent ses résultats à deux tableaux attendus, pour une cellule
-vivante puis morte, avec chacun des nombres de voisines de 0 à 8.
-Ces mêmes cas sont vérifiés via l'interface `Regle` pour contrôler le polymorphisme.
-
-`Jeu` reçoit la grille initiale, une règle et une limite de générations. Il possède
-sa grille et sa règle, accessible uniquement à travers l'interface abstraite.
-Le compteur commence à zéro ; une règle nulle et une limite négative sont refusées.
-`avancer()` lit la grille courante et écrit dans une grille suivante : aucune cellule
-calculée ne peut influencer les autres pendant la même génération. Les deux grilles
-sont comparées avant le remplacement, puis le compteur augmente une seule fois.
-`estTermine()` indique la stabilité ou la limite atteinte ; `estStable()` distingue
-la cause de l'arrêt. Un oscillateur n'est pas confondu avec une grille stable.
-Une limite zéro n'effectue aucune transition et les appels après la fin sont sans effet.
-Les tests couvrent les limites 0/1/5, un bloc, le vide, l'oscillateur, les cellules
-isolées et l'injection d'une autre règle. Le mode console pilote désormais ce moteur et exporte chaque génération calculée.
-Le détail UML du moteur est disponible dans `diagrammes/DETAIL_JEU_ETAPE_30.pdf`.
-
-## Exécuter en console
-
-```bash
-./bin/jeu_de_la_vie grilles/oscillateur.txt --console --iterations 5
-./bin/jeu_de_la_vie_console grilles/planeur.txt --iterations 4
+./bin/jeu_de_la_vie_console grilles/planeur.txt --console --iterations 4
+./bin/jeu_de_la_vie grilles/oscillateur.txt --graphique --iterations 100 --delai 500
 ./bin/jeu_de_la_vie --help
 ```
 
-Le mode console est choisi par défaut, avec au plus 100 transitions. La limite
-peut être nulle ; elle doit être un entier positif ou nul. Les options inconnues,
-répétées, contradictoires ou incomplètes sont refusées. Une erreur affiche un
-message et retourne 1 ; une exécution normale et l’aide retournent 0.
-`--graphique` est refusé avec un message explicite : cette vue sera intégrée plus tard.
+Mode console par défaut, limite de 100 transitions, délai graphique de 200 ms.
+`--iterations N` accepte un entier entre 0 et 2147483647. `--delai MS` est réservé
+au mode graphique et accepte 20 à 5000 ms. Les modes sont mutuellement exclusifs ;
+les options inconnues, répétées ou incomplètes sont refusées. Une erreur donne
+un message sur `cerr` et un code de retour 1 ; le succès retourne 0.
 
-## Charger et exporter les grilles
+En graphique, la grille initiale apparaît immédiatement et l'évolution démarre
+automatiquement. `+` ou flèche haut accélère ; `-` ou flèche bas ralentit ;
+Échap ou la fermeture de la fenêtre quitte. Le titre indique l'itération, le délai
+et l'état. Après stabilité ou limite, les calculs cessent mais la dernière grille
+reste visible et la fenêtre reste réactive. L'affichage s'adapte au redimensionnement.
 
-Le fichier contient deux dimensions positives, puis exactement une ligne par
-ligne de grille et une valeur 0 ou 1 par colonne. Espaces, tabulations, CRLF et
-blancs finaux sont acceptés ; une ligne courte, longue ou vide au milieu est refusée.
-La limite est de 1 000 000 cellules, vérifiée avant l’allocation.
+## Fichiers et sorties
 
-`grilles/planeur.txt` produit le dossier voisin `grilles/planeur_out/` et les fichiers
-`iteration_1.txt`, `iteration_2.txt`, etc., dans le même format que l’entrée. Chaque
-transition calculée est exportée, y compris la dernière stable. L’état initial
-n’est pas exporté ; avec zéro transition le dossier reste vide.
+Première ligne : nombre de lignes puis nombre de colonnes. Ensuite, exactement
+une ligne par ligne de grille, contenant exactement le nombre prévu de valeurs
+`0` ou `1`. Les espaces, tabulations, CRLF et lignes blanches finales sont acceptés.
+Les dimensions doivent être positives, avec au plus 1 000 000 cellules.
 
-Un dossier non vide, un lien symbolique ou un export existant est refusé. Déplacer
-manuellement les anciens résultats avant de relancer sur la même entrée : aucune
-suppression automatique de données utilisateur n’est effectuée. `make run` utilise
-une copie temporaire pour éviter ces collisions et affiche le chemin des résultats.
-La syntaxe CLI et le nom sans extension du dossier sont des conventions du cahier,
-pas des précisions attribuées à tort à l’énoncé officiel.
+En console, `grilles/planeur.txt` produit `grilles/planeur_out/iteration_1.txt`, etc.
+Chaque génération calculée est exportée, y compris la dernière stable. L'état
+initial t=0 n'est pas exporté. Avec une limite zéro, le dossier reste vide.
+Le format de sortie est identique à l'entrée. Un dossier non vide ou un fichier
+de sortie déjà présent est refusé : aucun résultat n'est effacé automatiquement.
+Déplacer les anciennes sorties avant une nouvelle exécution sur le même fichier.
 
-`GestionFichier` ne fait que lire et écrire. `ModeConsole` pilote `Jeu` au travers
-de `ModeExecution`. `Tests::verifierGrille(initiale, attendue, iterations)` compare
-le résultat à une grille fournie sans modifier les entrées. Les tests de fichiers
-créent un dossier temporaire qui leur appartient ; ils ne suppriment aucun dossier
-du projet. Le détail UML est dans `diagrammes/DETAIL_CONSOLE_ETAPE_38.pdf` et les
-corrections apportées aux travaux de Moussa dans `docs/INTEGRATION_ETAPES_31_38.md`.
+`make run` utilise une copie temporaire de l'oscillateur afin de préserver les
+sorties existantes. Son résumé indique où consulter les cinq générations.
 
-## Conception prévue
+La syntaxe CLI, la limite par défaut, le nom sans extension du dossier `_out`,
+les noms `iteration_N.txt` et les touches sont des conventions du binôme précisées
+dans le cahier ; elles ne sont pas présentées comme des exigences textuelles du CESI.
 
-Les diagrammes UML décrivent l'architecture à développer progressivement :
+## Organisation et choix de POO
 
-- Le diagramme de classes présente les classes et leurs relations.
-- Le diagramme de séquence montre les échanges pendant le calcul d'une génération.
-- Le diagramme d'activité décrit le déroulement du programme.
+- `include/` : déclarations des classes ; `src/` : implémentations et `main`.
+- `tests/` : contrôles C++, vérificateur de grille paramétrable et tests CLI.
+- `grilles/` : bloc stable, oscillateur et planeur de démonstration.
+- `diagrammes/` : classes, séquence et activité, en Draw.io et PDF.
 
-Ils sont disponibles en [PDF](diagrammes/Diagrammes_UML.pdf)
-et au format [Draw.io modifiable](diagrammes/Diagrammes_UML.drawio).
+`Cellule` délègue à `EtatCellule`, avec deux états immuables partagés, `EtatVivant`
+et `EtatMort`. `Grille` possède ses cellules par valeur dans une matrice de `vector`.
+`Jeu` possède sa grille et une règle polymorphe dans un `unique_ptr<Regle>`.
+`RegleConway` calcule l'état suivant sans connaître la grille ni l'affichage.
+`ModeConsole` et `ModeGraphique` pilotent le même moteur via `ModeExecution`.
+`GestionFichier` s'occupe exclusivement des lectures et écritures.
+
+Une génération lit uniquement la grille courante et écrit dans une grille
+suivante. La comparaison précède le remplacement, puis le compteur augmente une
+seule fois. Le calcul s'arrête sur deux grilles consécutives égales ou à la limite.
+Un oscillateur n'est pas confondu avec une grille stable. Coût par génération :
+O(lignes × colonnes) en temps et O(lignes × colonnes) en mémoire supplémentaire.
+
+Les tests créent leur propre répertoire temporaire. Ils couvrent les 18 cas de
+Conway, le polymorphisme, les copies, les coordonnées, le calcul simultané, la
+stabilité, les limites, le planeur à t=4, les fichiers incorrects et les collisions.
+Les résultats détaillés de validation se trouvent dans `docs/VALIDATION_SOCLE.md`.
+Les étapes 39 à 46 terminent le socle obligatoire ; les suppléments UML des étapes
+30 et 38 sont conservés comme détails historiques, en plus des trois diagrammes finaux.
+
+Les bonus (torique, obstacles, motifs clavier, parallélisation) ne sont pas réalisés.
+Les deux étudiants doivent relire, exécuter et savoir expliquer tout le programme.

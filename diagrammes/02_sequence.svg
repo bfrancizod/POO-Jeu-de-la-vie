@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2450" height="1510"><rect width="100%" height="100%" fill="white"/>
+<defs><marker id="fleche" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#334155"/></marker><marker id="triangle" markerWidth="15" markerHeight="15" refX="14" refY="7" orient="auto"><path d="M1,1 L14,7 L1,13 Z" fill="white" stroke="#334155"/></marker><marker id="losange" markerWidth="15" markerHeight="12" refX="1" refY="6" orient="auto"><path d="M1,6 L7,1 L14,6 L7,11 Z" fill="#334155"/></marker></defs>
+<polyline points="130,140 130,1300" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8 5"/>
+<polyline points="460,140 460,1300" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8 5"/>
+<polyline points="790,140 790,1300" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8 5"/>
+<polyline points="1120,140 1120,1300" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8 5"/>
+<polyline points="1450,140 1450,1300" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8 5"/>
+<polyline points="1780,355 1780,1300" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8 5"/>
+<polyline points="2180,140 2180,1300" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8 5"/>
+<polyline points="130,230 460,230" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)"/>
+<text x="295.0" y="222.0" font-family="Noto Sans" font-size="17" fill="#475569">avancer()</text>
+<polyline points="460,320 1665,320" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)"/>
+<text x="1062.5" y="312.0" font-family="Noto Sans" font-size="17" fill="#475569">construire Grille(lignes, colonnes)</text>
+<polyline points="460,430 790,430" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)"/>
+<text x="625.0" y="422.0" font-family="Noto Sans" font-size="17" fill="#475569">compterVoisines(l, c) → nombre</text>
+<polyline points="460,510 790,510" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)"/>
+<text x="625.0" y="502.0" font-family="Noto Sans" font-size="17" fill="#475569">cellule(l, c) → référence constante</text>
+<polyline points="460,590 1120,590" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)"/>
+<text x="790.0" y="582.0" font-family="Noto Sans" font-size="17" fill="#475569">estVivante() → bool</text>
+<polyline points="460,700 1450,700" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)"/>
+<text x="955.0" y="692.0" font-family="Noto Sans" font-size="17" fill="#475569">calculer(vivant, nbVoisines) → nouvel état</text>
+<polyline points="460,780 1780,780" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)"/>
+<text x="1120.0" y="772.0" font-family="Noto Sans" font-size="17" fill="#475569">definirEtat(l, c, nouvel état)</text>
+<polyline points="460,900 790,900" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)"/>
+<text x="625.0" y="892.0" font-family="Noto Sans" font-size="17" fill="#475569">identique(suivante) → stable</text>
+<polyline points="460,1010 130,1010" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)"/>
+<text x="295.0" y="1002.0" font-family="Noto Sans" font-size="17" fill="#475569">retour</text>
+<polyline points="130,1100 2180,1100" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#fleche)"/>
+<text x="1155.0" y="1092.0" font-family="Noto Sans" font-size="17" fill="#475569">console : sauvegarder(grille, dossier, iteration)</text>
+<text x="52" y="37" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Diagramme de séquence — une génération réellement calculée</text>
+<rect x="15" y="75" width="280" height="65" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="27" y="102" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">mode : ModeExecution</text>
+<rect x="345" y="75" width="280" height="65" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="357" y="102" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">jeu : Jeu</text>
+<rect x="675" y="75" width="280" height="65" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="687" y="102" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">courante : Grille</text>
+<rect x="1005" y="75" width="280" height="65" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="1017" y="102" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">cellule : Cellule</text>
+<rect x="1335" y="75" width="280" height="65" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="1347" y="102" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">regle : Regle</text>
+<rect x="1665" y="290" width="280" height="65" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="1677" y="317" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">suivante : Grille</text>
+<rect x="2065" y="75" width="280" height="65" rx="0" fill="white" stroke="#334155" stroke-width="2"/>
+<text x="2077" y="102" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">GestionFichier</text>
+<text x="52" y="182" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Précondition : grille chargée ; si graphique, événements traités et délai écoulé.</text>
+<text x="352" y="277" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Garde : estTermine() → retour immédiat si terminé.</text>
+<text x="352" y="377" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Boucle pour chaque position (ligne, colonne) :</text>
+<text x="1102" y="642" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Appel interne virtuel à EtatCellule.</text>
+<text x="352" y="837" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Fin de la boucle : toutes les lectures ont utilisé courante.</text>
+<text x="352" y="957" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">grille = move(suivante) ; iteration++</text>
+<text x="52" y="1187" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">graphique : afficher(grille), mettre le titre à jour ; événements traités à chaque frame.</text>
+<text x="52" y="1387" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Arrêt des calculs à stabilité ou limite. En graphique, la dernière grille reste affichée jusqu’à fermeture.</text>
+<text x="52" y="1437" text-anchor="start" font-family="Noto Sans Mono" font-size="18" font-weight="bold" fill="#0f172a">Cellule, EtatCellule et Regle sont polymorphes ; aucune lecture ne vient de la grille suivante.</text>
+</svg>
