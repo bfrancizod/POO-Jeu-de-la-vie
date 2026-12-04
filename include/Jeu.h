@@ -15,6 +15,12 @@ public:
     // Reçoit la grille par valeur et prend la propriété de la règle.
     // Refuse une règle nulle ou une limite négative.
     Jeu(Grille grille, std::unique_ptr<Regle> regle, int maxIterations);
+    // Calcule une génération entière, sans effet si la simulation est terminée.
+    void avancer();
+    // Arrêt si la grille est stable ou si la limite a été atteinte.
+    bool estTermine() const;
+    // Permet aux modes d'expliquer la cause de l'arrêt.
+    bool estStable() const;
     // Consulte la grille sans la copier ni autoriser sa modification.
     const Grille& getGrille() const;
     // Renvoie le compteur courant sans le modifier.

@@ -77,7 +77,7 @@ make clean
 
 - `make` compile les fichiers sources et crée l'exécutable `bin/jeu_de_la_vie`.
 - `make run` compile si nécessaire, puis lance le programme.
-- `make test` vérifie les états, les cellules, les grilles, Conway et l'initialisation du jeu.
+- `make test` vérifie les états, les cellules, les grilles, Conway, l'initialisation et l'évolution du jeu.
 - `make clean` supprime uniquement les dossiers de compilation `bin/` et `build/`.
 
 Cette première version affiche un message d'accueil. Elle ne nécessite pas SFML.
@@ -110,7 +110,16 @@ Ces mêmes cas sont vérifiés via l'interface `Regle` pour contrôler le polymo
 `Jeu` reçoit la grille initiale, une règle et une limite de générations. Il possède
 sa grille et sa règle, accessible uniquement à travers l'interface abstraite.
 Le compteur commence à zéro ; une règle nulle et une limite négative sont refusées.
-Le calcul des générations sera ajouté à l'étape suivante.
+`avancer()` lit la grille courante et écrit dans une grille suivante : aucune cellule
+calculée ne peut influencer les autres pendant la même génération. Les deux grilles
+sont comparées avant le remplacement, puis le compteur augmente une seule fois.
+`estTermine()` indique la stabilité ou la limite atteinte ; `estStable()` distingue
+la cause de l'arrêt. Un oscillateur n'est pas confondu avec une grille stable.
+Une limite zéro n'effectue aucune transition et les appels après la fin sont sans effet.
+Les tests couvrent les limites 0/1/5, un bloc, le vide, l'oscillateur, les cellules
+isolées et l'injection d'une autre règle. Le programme principal affiche toujours
+un message d'accueil : les modes d'exécution seront intégrés dans les étapes suivantes.
+Le détail UML du moteur est disponible dans `diagrammes/DETAIL_JEU_ETAPE_30.pdf`.
 
 ## Conception prévue
 

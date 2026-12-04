@@ -25,3 +25,34 @@ int Jeu::getIteration() const
 {
     return iteration;
 }
+
+bool Jeu::estTermine() const
+{
+    return stable || iteration >= maxIterations;
+}
+
+bool Jeu::estStable() const
+{
+    return stable;
+}
+
+void Jeu::avancer()
+{
+    if (estTermine()) {
+        return;
+    }
+    Grille grilleSuivante(grille.getLignes(), grille.getColonnes());
+    // Toutes les lectures portent sur l'ancienne grille. Aucune cellule calculée
+    // ne peut influencer les autres cellules de la même génération.
+    for (int ligne = 0; ligne < grille.getLignes(); ++ligne) {
+        for (int colonne = 0; colonne < grille.getColonnes(); ++colonne) {
+            int nbVoisines = grille.compterVoisines(ligne, colonne);
+            bool vivant = grille.cellule(ligne, colonne).estVivante();
+            grilleSuivante.definirEtat(ligne, colonne, regle->calculer(vivant, nbVoisines));
+        }
+    }
+    // Comparer avant le remplacement, sinon on comparerait la grille à elle-même.
+    stable = grille.identique(grilleSuivante);
+    grille = std::move(grilleSuivante);
+    ++iteration; // Une seule incrémentation pour la grille entière.
+}

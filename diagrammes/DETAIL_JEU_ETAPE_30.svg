@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580"><rect width="100%" height="100%" fill="white"/><text x="40" y="40" font-family="Noto Sans" font-size="24">Jeu — moteur implémenté aux étapes 27 à 30</text><rect x="40" y="80" width="920" height="390" fill="white" stroke="#334155" stroke-width="2"/><path d="M40 124 H960 M40 268 H960" stroke="#334155"/>
+<text x="60" y="110" font-family="Noto Sans Mono" font-size="20">Jeu</text>
+<text x="60" y="138" font-family="Noto Sans Mono" font-size="20">- grille : Grille</text>
+<text x="60" y="166" font-family="Noto Sans Mono" font-size="20">- regle : unique_ptr&lt;Regle&gt;</text>
+<text x="60" y="194" font-family="Noto Sans Mono" font-size="20">- iteration : int</text>
+<text x="60" y="222" font-family="Noto Sans Mono" font-size="20">- maxIterations : int</text>
+<text x="60" y="250" font-family="Noto Sans Mono" font-size="20">- stable : bool</text>
+<text x="60" y="278" font-family="Noto Sans Mono" font-size="20">+ Jeu(grille, regle, maxIterations)</text>
+<text x="60" y="306" font-family="Noto Sans Mono" font-size="20">+ avancer() : void</text>
+<text x="60" y="334" font-family="Noto Sans Mono" font-size="20">+ estTermine() const : bool</text>
+<text x="60" y="362" font-family="Noto Sans Mono" font-size="20">+ estStable() const : bool</text>
+<text x="60" y="390" font-family="Noto Sans Mono" font-size="20">+ getGrille() const : const Grille&amp;</text>
+<text x="60" y="418" font-family="Noto Sans Mono" font-size="20">+ getIteration() const : int</text>
+<text x="40" y="520" font-family="Noto Sans" font-size="17">Grille possédée par valeur ; règle possédée par unique_ptr ; aucune dépendance SFML.</text><text x="40" y="550" font-family="Noto Sans" font-size="17">Détail complémentaire : les diagrammes globaux restent la conception cible du projet.</text></svg>

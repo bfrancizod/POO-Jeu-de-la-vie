@@ -362,6 +362,74 @@ void testerInitialisationJeu()
     verifier(limiteRefusee, "limite negative refusee");
 }
 
+// Les résultats attendus sont construits indépendamment du moteur testé.
+void testerGenerationsJeu()
+{
+    Grille horizontale(5, 5);
+    Grille verticale(5, 5);
+    for (int indice = 1; indice <= 3; ++indice) {
+        horizontale.definirEtat(2, indice, true);
+        verticale.definirEtat(indice, 2, true);
+    }
+    Jeu jeu(horizontale, std::make_unique<RegleConway>(), 5);
+    for (int iteration = 1; iteration <= 5; ++iteration) {
+        jeu.avancer();
+        const Grille& attendue = iteration % 2 == 0 ? horizontale : verticale;
+        verifier(jeu.getGrille().identique(attendue), "oscillateur : generation simultanee correcte");
+        verifier(jeu.getIteration() == iteration && !jeu.estStable(), "compteur exact et oscillateur non stable");
+    }
+    verifier(jeu.estTermine(), "arret a la limite cinq");
+    jeu.avancer();
+    verifier(jeu.getIteration() == 5 && jeu.getGrille().identique(verticale), "aucun calcul apres la limite");
+    verifier(horizontale.cellule(2, 1).estVivante() && !horizontale.cellule(1, 2).estVivante(), "grille fournie inchangee");
+
+    Jeu zero(horizontale, std::make_unique<RegleConway>(), 0);
+    zero.avancer();
+    verifier(zero.estTermine() && zero.getIteration() == 0 && zero.getGrille().identique(horizontale), "limite zero sans transition");
+    Jeu un(horizontale, std::make_unique<RegleConway>(), 1);
+    un.avancer(); un.avancer();
+    verifier(un.estTermine() && un.getIteration() == 1 && un.getGrille().identique(verticale), "limite un sans depassement");
+}
+
+void testerStabilisationJeu()
+{
+    Grille bloc(4, 4);
+    rendreVivantes(bloc, {{1, 1}, {1, 2}, {2, 1}, {2, 2}});
+    Jeu jeu(bloc, std::make_unique<RegleConway>(), 100);
+    jeu.avancer();
+    verifier(jeu.estStable() && jeu.estTermine() && jeu.getIteration() == 1
+        && jeu.getGrille().identique(bloc), "bloc stable apres une transition");
+    jeu.avancer();
+    verifier(jeu.getIteration() == 1 && jeu.getGrille().identique(bloc), "aucun calcul apres stabilisation");
+    Jeu vide(Grille(1, 1), std::make_unique<RegleConway>(), 10);
+    vide.avancer();
+    verifier(vide.estStable() && vide.getIteration() == 1, "grille vide stable");
+    for (int position = 0; position <= 1; ++position) {
+        Grille isolee(3, 3);
+        isolee.definirEtat(position, position, true);
+        Jeu cellule(isolee, std::make_unique<RegleConway>(), 10);
+        cellule.avancer();
+        verifier(!cellule.estStable() && cellule.getGrille().identique(Grille(3, 3)), "cellule isolee morte a t=1");
+        cellule.avancer();
+        verifier(cellule.estStable() && cellule.getIteration() == 2, "vide stabilise a t=2");
+    }
+}
+
+// Une autre stratégie permet de vérifier que Jeu appelle bien sa règle injectée.
+class RegleToutMort : public Regle {
+public:
+    bool calculer(bool, int) const override { return false; }
+};
+
+void testerRegleInjectee()
+{
+    Grille initiale(3, 3);
+    rendreVivantes(initiale, {{1, 0}, {1, 1}, {1, 2}});
+    Jeu jeu(initiale, std::make_unique<RegleToutMort>(), 1);
+    jeu.avancer();
+    verifier(jeu.getGrille().identique(Grille(3, 3)), "regle injectee effectivement utilisee");
+}
+
 // Le statut reste non nul dès qu'au moins une vérification échoue.
 int main()
 {
@@ -375,6 +443,9 @@ int main()
     testerComparaisonGrilles();
     testerRegleConway();
     testerInitialisationJeu();
+    testerGenerationsJeu();
+    testerStabilisationJeu();
+    testerRegleInjectee();
     std::cout << nbVerifications << " verifications, " << nbEchecs << " echec(s).\n";
     if (nbEchecs > 0) {
         return 1;
