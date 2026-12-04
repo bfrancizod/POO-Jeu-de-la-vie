@@ -16,7 +16,11 @@ void lireEntete(std::ifstream& fichier, const std::string& chemin, int& lignes, 
     int nombreLignes = 0;
     int nombreColonnes = 0;
     std::string surplus;
-    if (!(flux >> nombreLignes >> nombreColonnes) || flux >> surplus
+    char separateur = ' ';
+    // Lire un séparateur empêche d'accepter "1+2" comme deux dimensions.
+    if (!(flux >> nombreLignes) || !flux.get(separateur)
+        || (separateur != ' ' && separateur != '\t')
+        || !(flux >> nombreColonnes) || flux >> surplus
         || nombreLignes <= 0 || nombreColonnes <= 0) {
         throw std::runtime_error("Deux dimensions positives attendues, ligne 1 : " + chemin);
     }
@@ -31,14 +35,18 @@ void lireEntete(std::ifstream& fichier, const std::string& chemin, int& lignes, 
 void GestionFichier::lireDimensions(const std::string& chemin, int& lignes, int& colonnes)
 {
     std::ifstream fichier(chemin);
-    if (!fichier) throw std::runtime_error("Impossible d'ouvrir : " + chemin);
+    if (!fichier) {
+        throw std::runtime_error("Impossible d'ouvrir : " + chemin);
+    }
     lireEntete(fichier, chemin, lignes, colonnes);
 }
 
 Grille GestionFichier::charger(const std::string& chemin)
 {
     std::ifstream fichier(chemin);
-    if (!fichier) throw std::runtime_error("Impossible d'ouvrir : " + chemin);
+    if (!fichier) {
+        throw std::runtime_error("Impossible d'ouvrir : " + chemin);
+    }
     int lignes = 0;
     int colonnes = 0;
     lireEntete(fichier, chemin, lignes, colonnes);
@@ -59,13 +67,19 @@ Grille GestionFichier::charger(const std::string& chemin)
             }
             grille.definirEtat(ligne, colonne, valeur == "1");
         }
-        if (flux >> valeur) throw std::runtime_error("Trop de colonnes : " + contexte);
+        if (flux >> valeur) {
+            throw std::runtime_error("Trop de colonnes : " + contexte);
+        }
     }
     while (std::getline(fichier, texte)) {
         std::istringstream flux(texte);
-        if (flux >> valeur) throw std::runtime_error("Donnees en trop : " + chemin);
+        if (flux >> valeur) {
+            throw std::runtime_error("Donnees en trop : " + chemin);
+        }
     }
-    if (fichier.bad()) throw std::runtime_error("Erreur de lecture : " + chemin);
+    if (fichier.bad()) {
+        throw std::runtime_error("Erreur de lecture : " + chemin);
+    }
     return grille;
 }
 
@@ -99,23 +113,31 @@ std::string GestionFichier::creerDossierSortie(const std::string& cheminEntree)
 std::string GestionFichier::sauvegarder(const Grille& grille, const std::string& dossier, int numero)
 {
     namespace fs = std::filesystem;
-    if (numero <= 0) throw std::invalid_argument("Numero d'iteration strictement positif attendu.");
+    if (numero <= 0) {
+        throw std::invalid_argument("Numero d'iteration strictement positif attendu.");
+    }
     const fs::path chemin = fs::path(dossier) / ("iteration_" + std::to_string(numero) + ".txt");
     if (fs::exists(chemin) || fs::is_symlink(fs::symlink_status(chemin))) {
         throw std::runtime_error("Export deja present : " + chemin.string());
     }
     std::ofstream fichier(chemin);
-    if (!fichier) throw std::runtime_error("Impossible de creer : " + chemin.string());
+    if (!fichier) {
+        throw std::runtime_error("Impossible de creer : " + chemin.string());
+    }
     fichier << grille.getLignes() << ' ' << grille.getColonnes() << '\n';
     for (int ligne = 0; ligne < grille.getLignes(); ++ligne) {
         for (int colonne = 0; colonne < grille.getColonnes(); ++colonne) {
-            if (colonne > 0) fichier << ' ';
+            if (colonne > 0) {
+                fichier << ' ';
+            }
             fichier << grille.cellule(ligne, colonne).estVivante();
         }
         fichier << '\n';
     }
     // La fermeture peut aussi révéler une erreur d'écriture (par exemple un disque plein).
     fichier.close();
-    if (!fichier) throw std::runtime_error("Ecriture incomplete : " + chemin.string());
+    if (!fichier) {
+        throw std::runtime_error("Ecriture incomplete : " + chemin.string());
+    }
     return chemin.string();
 }

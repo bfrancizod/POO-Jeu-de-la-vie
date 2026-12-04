@@ -4,21 +4,33 @@
 #include "ModeGraphique.h"
 #endif
 #include "RegleConway.h"
-#include <charconv>
+#include <climits>
 #include <iostream>
 #include <memory>
 #include <stdexcept>
 #include <string>
 
 namespace {
-// La conversion doit consommer tout le token : "10abc" n'est pas le nombre 10.
+// Lit un entier positif ou nul, chiffre par chiffre.
+// Refuse les caractères en trop et vérifie la limite AVANT la multiplication.
 int lireEntier(const std::string& texte, int minimum, int maximum)
 {
+    if (texte.empty()) {
+        throw std::invalid_argument("Nombre manquant.");
+    }
     int valeur = 0;
-    auto resultat = std::from_chars(texte.data(), texte.data() + texte.size(), valeur);
-    if (resultat.ec != std::errc() || resultat.ptr != texte.data() + texte.size()
-        || valeur < minimum || valeur > maximum) {
-        throw std::invalid_argument("Entier hors limites ou invalide : " + texte);
+    for (char caractere : texte) {
+        if (caractere < '0' || caractere > '9') {
+            throw std::invalid_argument("Nombre entier attendu : " + texte);
+        }
+        int chiffre = caractere - '0'; // Par exemple, '7' - '0' donne le nombre 7.
+        if (valeur > (maximum - chiffre) / 10) {
+            throw std::invalid_argument("Nombre trop grand : " + texte);
+        }
+        valeur = valeur * 10 + chiffre;
+    }
+    if (valeur < minimum) {
+        throw std::invalid_argument("Nombre trop petit : " + texte);
     }
     return valeur;
 }
@@ -56,26 +68,40 @@ int main(int argc, char* argv[])
         for (int indice = 2; indice < argc; ++indice) {
             std::string option = argv[indice];
             if (option == "--console" || option == "--graphique") {
-                if (modeFourni) throw std::invalid_argument("Modes répétés ou incompatibles.");
+                if (modeFourni) {
+                    throw std::invalid_argument("Modes répétés ou incompatibles.");
+                }
                 modeFourni = true;
                 graphique = option == "--graphique";
             } else if (option == "--torique") {
-                if (torique) throw std::invalid_argument("--torique répété.");
+                if (torique) {
+                    throw std::invalid_argument("--torique répété.");
+                }
                 torique = true;
             } else if (option == "--obstacles") {
-                if (obstaclesFournis) throw std::invalid_argument("--obstacles répété.");
-                if (indice + 1 >= argc) throw std::invalid_argument("Masque manquant pour --obstacles.");
+                if (obstaclesFournis) {
+                    throw std::invalid_argument("--obstacles répété.");
+                }
+                if (indice + 1 >= argc) {
+                    throw std::invalid_argument("Masque manquant pour --obstacles.");
+                }
                 obstaclesFournis = true;
                 cheminObstacles = argv[++indice];
             } else if (option == "--iterations" || option == "--delai") {
-                if (indice + 1 >= argc) throw std::invalid_argument("Valeur manquante pour " + option);
+                if (indice + 1 >= argc) {
+                    throw std::invalid_argument("Valeur manquante pour " + option);
+                }
                 std::string valeur = argv[++indice];
                 if (option == "--iterations") {
-                    if (iterationsFournies) throw std::invalid_argument("--iterations répété.");
+                    if (iterationsFournies) {
+                        throw std::invalid_argument("--iterations répété.");
+                    }
                     iterationsFournies = true;
-                    maxIterations = lireEntier(valeur, 0, 2147483647);
+                    maxIterations = lireEntier(valeur, 0, INT_MAX);
                 } else {
-                    if (delaiFourni) throw std::invalid_argument("--delai répété.");
+                    if (delaiFourni) {
+                        throw std::invalid_argument("--delai répété.");
+                    }
                     delaiFourni = true;
                     delaiMs = lireEntier(valeur, 20, 5000);
                 }
@@ -89,8 +115,9 @@ int main(int argc, char* argv[])
         // La sélection du mode est polymorphe ; le moteur ne dépend pas de la vue.
         std::unique_ptr<ModeExecution> mode;
 #ifndef AVEC_SFML
+        // Le délai est validé même dans le binaire console, mais seule la vue SFML l’utilise.
+        (void)delaiMs;
         if (graphique) {
-            (void)delaiMs;
             throw std::runtime_error("Ce binaire ne contient pas SFML ; utiliser la cible graphique.");
         }
 #endif

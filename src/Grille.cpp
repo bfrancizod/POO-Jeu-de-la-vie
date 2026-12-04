@@ -103,15 +103,21 @@ int Grille::compterVoisines(int ligne, int colonne) const
                 // Ajouter la dimension avant le modulo évite un indice négatif.
                 ligneVoisine = (ligneVoisine + lignes) % lignes;
                 colonneVoisine = (colonneVoisine + colonnes) % colonnes;
-                if (ligneVoisine == ligne && colonneVoisine == colonne) continue;
+                if (ligneVoisine == ligne && colonneVoisine == colonne) {
+                    continue;
+                }
                 bool dejaVisitee = false;
                 for (int indice = 0; indice < nbVisitees; ++indice) {
                     if (visitees[indice] == std::make_pair(ligneVoisine, colonneVoisine)) {
                         dejaVisitee = true;
+                        break; // La case est déjà comptée : inutile de poursuivre la recherche.
                     }
                 }
-                if (dejaVisitee) continue;
-                visitees[nbVisitees++] = {ligneVoisine, colonneVoisine};
+                if (dejaVisitee) {
+                    continue;
+                }
+                visitees[nbVisitees] = {ligneVoisine, colonneVoisine};
+                ++nbVisitees;
             }
             // En mode classique, on ignore simplement les cases hors de la grille.
             if (coordonneesValides(ligneVoisine, colonneVoisine)

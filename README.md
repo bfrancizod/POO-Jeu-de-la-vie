@@ -9,12 +9,12 @@ rebouclage aux bords. Toutes les cellules évoluent simultanément.
 
 ## Compiler
 
-Prérequis : `g++` compatible C++17, GNU Make et Python 3 pour les tests CLI.
+Prérequis : `g++` compatible C++17 et GNU Make.
 Le moteur, la console et les tests métier ne dépendent pas de SFML.
 
 ```bash
 make console     # bin/jeu_de_la_vie_console, sans SFML
-make test        # tests C++ puis tests des arguments et exports
+make test        # exactement trois tests C++ : bloc, oscillateur, planeur
 make             # bin/jeu_de_la_vie : graphique si SFML 3 est disponible
 make graphique   # exige SFML 3 et ses fichiers pkg-config
 make clean       # supprime uniquement bin/ et build/
@@ -22,7 +22,9 @@ make clean       # supprime uniquement bin/ et build/
 
 La vue utilise l'API SFML 3, testée avec SFML 3.1.0. SFML 2 n'est pas prise en
 charge. Vérifier la dépendance avec `pkg-config --modversion sfml-graphics`.
-Après un changement de configuration SFML, lancer `make clean` avant de reconstruire.
+Les binaires console et graphique sont construits séparément. `make` recopie
+le bon programme vers `bin/jeu_de_la_vie` selon la disponibilité de SFML ;
+`make graphique` recopie toujours la version graphique.
 
 ## Exécuter
 
@@ -70,7 +72,7 @@ dans le cahier ; elles ne sont pas présentées comme des exigences textuelles d
 ## Organisation et choix de POO
 
 - `include/` : déclarations des classes ; `src/` : implémentations et `main`.
-- `tests/` : contrôles C++, vérificateur de grille paramétrable et tests CLI.
+- `tests/` : trois tests C++ et le vérificateur de grille paramétrable.
 - `grilles/` : bloc stable, oscillateur et planeur de démonstration.
 - `diagrammes/` : classes, séquence et activité, en Draw.io et PDF.
 
@@ -87,10 +89,17 @@ seule fois. Le calcul s'arrête sur deux grilles consécutives égales ou à la 
 Un oscillateur n'est pas confondu avec une grille stable. Coût par génération :
 O(lignes × colonnes) en temps et O(lignes × colonnes) en mémoire supplémentaire.
 
-Les tests créent leur propre répertoire temporaire. Ils couvrent les 18 cas de
-Conway, le polymorphisme, les copies, les coordonnées, le calcul simultané, la
-stabilité, les limites, le planeur à t=4, les fichiers incorrects et les collisions.
-Les résultats détaillés de validation se trouvent dans `docs/VALIDATION_SOCLE.md`.
+Les trois tests conservés sont : bloc inchangé à t=100, oscillateur vertical à
+t=5 et planeur décalé à t=4. Ils construisent leurs grilles en mémoire, avec des
+résultats attendus écrits à la main. Le vérificateur `Tests::verifierGrille` reste
+paramétrable par une grille initiale, une grille attendue et un nombre d'itérations.
+`make test` retourne un code non nul si un test échoue.
+
+Les anciens tests détaillés ont été retirés à la demande du binôme. Ces trois cas
+ne vérifient donc plus automatiquement les bonus, les fichiers incorrects ou les
+arguments. Les validations antérieures restent décrites dans
+`docs/VALIDATION_SOCLE.md` et `docs/VALIDATION_BONUS.md` ; la relecture actuelle
+est décrite dans `docs/RELECTURE.md`.
 Les étapes 39 à 46 terminent le socle obligatoire ; les suppléments UML des étapes
 30 et 38 sont conservés comme détails historiques, en plus des trois diagrammes finaux.
 
