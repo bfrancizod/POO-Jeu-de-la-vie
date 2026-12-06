@@ -27,6 +27,7 @@ void lireEntete(std::ifstream& fichier, const std::string& chemin, int& lignes, 
     if (1LL * nombreLignes * nombreColonnes > 1000000) {
         throw std::invalid_argument("Maximum 1 000 000 cellules : " + chemin);
     }
+    // Les références transmettent les dimensions à l’appelant seulement si tout est valide.
     lignes = nombreLignes;
     colonnes = nombreColonnes;
 }
@@ -71,6 +72,7 @@ Grille GestionFichier::charger(const std::string& chemin)
             throw std::runtime_error("Trop de colonnes : " + contexte);
         }
     }
+    // Après la matrice, seules des lignes vides ou composées de blancs sont acceptées.
     while (std::getline(fichier, texte)) {
         std::istringstream flux(texte);
         if (flux >> valeur) {
@@ -90,6 +92,8 @@ std::string GestionFichier::nomDossierSortie(const std::string& cheminEntree)
         || entree.filename() == "." || entree.filename() == "..") {
         throw std::invalid_argument("Chemin d'entree invalide : " + cheminEntree);
     }
+    // parent_path garde le dossier ; stem retire la dernière extension du nom.
+    // Exemple : grilles/planeur.txt devient grilles/planeur_out.
     return (entree.parent_path() / (entree.stem().string() + "_out")).string();
 }
 

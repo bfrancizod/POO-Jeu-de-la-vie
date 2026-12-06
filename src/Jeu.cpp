@@ -18,6 +18,7 @@ Jeu::Jeu(Grille grille, std::unique_ptr<Regle> regle, int maxIterations)
 
 const Grille& Jeu::getGrille() const
 {
+    // La référence const permet aux vues de lire la grille sans copie ni modification.
     return grille;
 }
 
@@ -73,6 +74,7 @@ bool Jeu::placerMotif(int ligne, int colonne, const std::vector<std::pair<int, i
     }
     // Tout vérifier AVANT de modifier. Même en mode torique, le motif ne se
     // replie pas sur l'autre bord : une pose partielle serait difficile à prévoir.
+    // Chaque paire contient un décalage : first pour la ligne, second pour la colonne.
     for (const auto& position : motif) {
         int decalageLigne = position.first;
         int decalageColonne = position.second;

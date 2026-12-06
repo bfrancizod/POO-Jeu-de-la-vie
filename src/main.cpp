@@ -35,6 +35,7 @@ int lireEntier(const std::string& texte, int minimum, int maximum)
     return valeur;
 }
 
+// Présente les options sans charger de grille ni démarrer de simulation.
 void afficherAide()
 {
     std::cout << "Usage : jeu_de_la_vie FICHIER [--console | --graphique]"
@@ -62,6 +63,7 @@ int main(int argc, char* argv[])
         bool torique = false;
         bool obstaclesFournis = false;
         std::string cheminObstacles;
+        // Ces indicateurs permettent de refuser une option donnée plusieurs fois.
         bool modeFourni = false;
         bool iterationsFournies = false;
         bool delaiFourni = false;
@@ -121,6 +123,7 @@ int main(int argc, char* argv[])
             throw std::runtime_error("Ce binaire ne contient pas SFML ; utiliser la cible graphique.");
         }
 #endif
+        // Configurer les bonus avant de transmettre la grille au moteur.
         Grille grille = GestionFichier::charger(chemin);
         grille.definirTorique(torique);
         if (obstaclesFournis) {
